@@ -2,16 +2,14 @@
 
 **Status:** DONE  
 **Priority:** Medium  
-**Afeta:** `backend/evals/run_evals.py`, `backend/evals/metrics.py`, `README.md`  
-**Depende de:** Task 09
+**Affects:** `backend/evals/run_evals.py`, `backend/evals/metrics.py`, `README.md`  
+**Depends on:** Task 09
 
-## Por que fazer
+## Why
 
-O README diz que a qualidade do eval importa mais que pontuação perfeita. O harness atual mede recall, precision e hallucination rate, mas sempre termina com sucesso mesmo se o pipeline regredir.
+The README states that eval quality matters more than a perfect-looking score. The harness measured recall, precision, and hallucination rate, but it previously exited successfully even when quality regressed. Regression gates make the eval useful for local CI, prompt changes, and model routing changes.
 
-Esta task transforma o eval em gate de regressão: útil para entrevista, CI local e mudanças em prompts/modelos/tools.
-
-## Thresholds propostos
+## Thresholds
 
 ```env
 EVAL_MIN_RECALL=0.833
@@ -19,42 +17,25 @@ EVAL_MIN_PRECISION=0.80
 EVAL_MAX_HALLUCINATION=0.0
 ```
 
-## O que implementar
+## Implementation
 
-1. Atualizar `.env.example`:
-   - Adicionar thresholds de eval
+1. Add eval thresholds to `.env.example`.
+2. Read thresholds from env vars in `run_evals.py`.
+3. Print PASS/FAIL for each gate.
+4. Return exit code `1` when a configured gate fails.
+5. Document the behavior in README.
 
-2. Atualizar `run_evals.py`:
-   - Ler thresholds via `os.getenv`
-   - Ao final, imprimir `PASS` ou `FAIL`
-   - Retornar exit code `1` se recall/hallucination falharem
-   - Precision abaixo do threshold pode ser `WARN` ou `FAIL`; decidir no código e documentar
+## Acceptance Criteria
 
-3. Atualizar output:
-   - Mostrar thresholds usados
-   - Mostrar quais gates passaram/falharam
+- Current pipeline passes all gates.
+- A deliberately impossible ground-truth change causes a non-zero exit.
+- Output remains readable for human review.
 
-4. Atualizar README:
-   - Explicar que `docker compose exec backend python evals/run_evals.py` agora pode falhar se houver regressão
+## Validation
 
-## Critérios de aceite
+Current routed validation:
 
-- Com o estado atual do pipeline, eval passa
-- Se ground truth for alterado para impossibilitar recall, o comando retorna exit code 1
-- O output continua legível para revisão humana
-
-## Como testar
-
-```bash
-docker compose exec backend python evals/run_evals.py
-echo $?
-```
-
-## Resultado de validação
-
-Executado com model routing:
-
-- Recall gate: PASS — 100.0% >= 83.3%
-- Precision gate: PASS — 93.3% >= 80.0%
-- Hallucination gate: PASS — 0.0% <= 0.0%
+- Recall gate: PASS, 100.0% >= 83.3%
+- Precision gate: PASS, 92.3% >= 80.0%
+- Hallucination gate: PASS, 0.0% <= 0.0%
 - Exit code: 0

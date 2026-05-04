@@ -1,29 +1,38 @@
-# Task 13 — REFLECTION.md
+# Task 13 — Reflection
 
 **Status:** DONE  
-**File:** `docs/REFLECTION.md` (entregável da entrevista)  
-**Depende de:** Todas as tasks anteriores
+**File:** `docs/REFLECTION.md`  
+**Depends on:** Prior tasks
 
-## O que escrever
+## Goal
 
-3 seções, 2–3 parágrafos cada:
+Write the final interview reflection with three sections, each two to three short paragraphs.
 
-### 1. Por que essa decomposição de agentes?
-- 5 agentes com responsabilidades não-sobrepostas
-- Por que Extrator separado do Verificador
-- Por que ConfidenceScorer como camada separada em vez de os agentes já devolverem score
-- Por que o Orchestrador usa function calling em vez de sequência hardcoded
+## Section 1 — Why This Agent Decomposition?
 
-### 2. Limitações conhecidas e tradeoffs
-- Verificação de citações depende do conhecimento de case law do GPT-4o (não acessa Westlaw/Lexis)
-- Footnote citations (7 casos) raramente são todas verificadas
-- Privette quote detection ainda inconsistente
-- Hallucination rate só cobre fact_checks (citações verificadas por conhecimento externo)
-- Temperatura 0 torna outputs determinísticos mas pode reduzir nuance na prosa
+Cover:
 
-### 3. O que faria diferente com mais tempo
-- Adicionar tool call para buscar cases em API jurídica real (CourtListener, etc.)
-- Paralelizar CitationVerifier e FactChecker (asyncio.gather)
-- Few-shot examples no prompt do CitationVerifier com quotes conhecidamente alteradas
-- Eval contínua com dataset expandido de MSJs reais
-- Cache de verificações de citação para não repetir em runs subsequentes
+- Non-overlapping responsibilities across agents.
+- Why extraction is separate from verification.
+- Why confidence scoring is a separate layer.
+- Why the orchestrator uses function calling instead of a hardcoded sequence.
+
+## Section 2 — Known Limitations and Tradeoffs
+
+Cover:
+
+- Citation verification depends on model knowledge without Westlaw/Lexis or a legal API.
+- Footnote citation blocks are hard to verify exhaustively.
+- Quote verification, including Privette-style altered quotes, can be inconsistent without external sources or few-shot examples.
+- Hallucination rate is strongest for fact checks because those use a closed document set.
+- Low temperature improves repeatability but does not remove all variation.
+
+## Section 3 — What I Would Do Differently
+
+Cover:
+
+- Add CourtListener or another primary legal-source tool.
+- Parallelize CitationVerifier and FactChecker with `asyncio.gather`.
+- Add few-shot examples for altered legal quotes.
+- Expand the eval set with more real and synthetic motions.
+- Cache citation verification results across runs.

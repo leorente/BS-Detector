@@ -70,6 +70,7 @@ _SEVERITY_RULES: dict[tuple[str, str], str] = {
     ("citation_verification", "does_not_support"): "high",
     ("citation_verification", "could_not_verify"): "medium",
     ("fact_check", "inconsistent"): "critical",
+    ("fact_check", "requires_legal_analysis"): "high",
     ("fact_check", "could_not_verify"): "low",
 }
 
@@ -119,6 +120,7 @@ def _build_payload(flagged: list) -> str:
                 "claim_in_msj": source.claim_in_msj,
                 "evidence": source.evidence,
                 "source_document": source.source_document,
+                "reasoning": source.reasoning,
             })
     return json.dumps(items, indent=2)
 

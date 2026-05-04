@@ -2,132 +2,107 @@
 
 Last updated: 2026-05-04
 
-## Overall Status: COMPLETE — Backend, eval harness, static report, frontend UI e reflection entregues
+## Overall Status: Complete
 
----
+Backend, eval harness, static report, frontend UI, reflection, structured outputs, model routing, regression gates, and report-calibration improvements are in place. The current focus is post-delivery polish based on report review feedback.
 
 ## Phase 1 — Foundation
 
-| Task | Status | Notas |
+| Task | Status | Notes |
 |---|---|---|
-| 1.1 Pydantic schemas | DONE | `models/schemas.py` — `case_name: Optional[str]` corrigido em Citation e CitationVerification |
-| 1.2 `llm.py` com logging e `parse_json` | DONE | Strips markdown fences + trailing commas; log em `logs/llm.log` |
+| 1.1 Pydantic schemas | Done | `models/schemas.py`; `case_name: Optional[str]` fixed for Citation and CitationVerification. |
+| 1.2 `llm.py` utilities | Done | Markdown fence stripping, trailing-comma cleanup, LLM logging, role-based model routing, and structured-output fallback. |
 
 ## Phase 2 — Agents
 
-| Task | Status | Notas |
+| Task | Status | Notes |
 |---|---|---|
-| 2.1 CitationExtractor | DONE | `agents/citation_extractor.py` — construção item-a-item p/ robustez |
-| 2.2 CitationVerifier | DONE | `agents/citation_verifier.py` — fallback com `could_not_verify` por citação |
-| 2.3 FactChecker | DONE | `agents/fact_checker.py` — 6 categorias de fatos guiadas no prompt |
-| 2.4 ConfidenceScorer | DONE | `agents/confidence_scorer.py` — severity determinística, score via LLM |
-| 2.5 JudicialMemo | DONE | `agents/judicial_memo.py` — temperatura 0.2, top-6 findings |
+| 2.1 CitationExtractor | Done | `agents/citation_extractor.py`; robust item-by-item construction. |
+| 2.2 CitationVerifier | Done | `agents/citation_verifier.py`; per-citation fallback and quote/proposition distinction. |
+| 2.3 FactChecker | Done | `agents/fact_checker.py`; guided factual categories and `requires_legal_analysis` for operational-control issues. |
+| 2.4 ConfidenceScorer | Done | `agents/confidence_scorer.py`; deterministic severity plus LLM confidence calibration. |
+| 2.5 JudicialMemo | Done | `agents/judicial_memo.py`; top findings summarized for a judge. |
 
-## Phase 3 — Pipeline + API
+## Phase 3 — Pipeline and API
 
-| Task | Status | Notas |
+| Task | Status | Notes |
 |---|---|---|
-| 3.1 Orchestrator | DONE | `pipeline/orchestrator.py` — OpenAI function calling, system prompt com critérios de qualidade |
-| 3.2 FastAPI endpoint | DONE | `main.py` — `POST /analyze`, `GET /health`, `model_dump(mode="json")` |
+| 3.1 Orchestrator | Done | `pipeline/orchestrator.py`; OpenAI function calling, quality criteria, tool-call logging, and memo-call caching. |
+| 3.2 FastAPI endpoint | Done | `main.py`; `POST /analyze`, `GET /health`, and JSON-safe Pydantic serialization. |
 
 ## Phase 4 — Eval Harness
 
-| Task | Status | Notas |
+| Task | Status | Notes |
 |---|---|---|
-| 4.1 Ground truth JSON | DONE | `evals/ground_truth.json` — 6 flaws, 3 non-issues com keywords |
-| 4.2 Metrics module | DONE | `evals/metrics.py` — hallucination rate usa source_document por finding |
-| 4.3 run_evals.py | DONE | `evals/run_evals.py` — output formatado com barras de progresso |
+| 4.1 Ground truth JSON | Done | `evals/ground_truth.json`; six known flaws and three non-issues with keywords. |
+| 4.2 Metrics module | Done | `evals/metrics.py`; recall, precision, and LLM-judged hallucination rate. |
+| 4.3 Eval runner | Done | `evals/run_evals.py`; formatted output and regression gates. |
 
 ## Phase 5 — Frontend UI
 
-| Task | Status | Notas |
+| Task | Status | Notes |
 |---|---|---|
-| 5.1 Report components | DONE | `frontend/src/App.jsx` — summary, memo, citation cards, fact checks e scored findings |
+| 5.1 Report components | Done | `frontend/src/App.jsx`; summary, memo, citation cards, fact checks, and scored findings. |
 
 ## Phase 6 — Reflection
 
-| Task | Status | Notas |
+| Task | Status | Notes |
 |---|---|---|
-| 6.1 REFLECTION.md | DONE | `docs/REFLECTION.md` — decomposição, limitações e próximos passos |
+| 6.1 Reflection document | Done | `docs/REFLECTION.md`; decomposition, limitations, and next steps. |
 
-## Phase 7 — Static Report (nova)
+## Phase 7 — Static Report
 
-| Task | Status | Notas |
+| Task | Status | Notes |
 |---|---|---|
-| 7.1 generate_report.py | DONE | `backend/generate_report.py` — JSON timestampado e `reports/report_latest.html` |
+| 7.1 Report generator | Done | `backend/generate_report.py`; timestamped JSON and self-contained `reports/report_latest.html`. |
 
-## Phase 8 — Post-delivery Improvements
+## Phase 8 — Post-Delivery Improvements
 
-| Task | Status | Notas |
+| Task | Status | Notes |
 |---|---|---|
-| 8.1 Structured Outputs | DONE | `docs/tasks/task_14_structured_outputs.md` — agentes migrados para `call_llm_json()` com fallback |
-| 8.2 CourtListener Citation Tool | PENDING | `docs/tasks/task_15_courtlistener_citation_tool.md` — verificar citações/quotes contra fonte jurídica externa |
-| 8.3 Model Routing | DONE | `docs/tasks/task_16_model_routing.md` — orquestrador em `gpt-5.5`, subagentes em `gpt-4o` |
-| 8.4 Eval Regression Gates | DONE | `docs/tasks/task_17_eval_regression_gates.md` — eval agora retorna exit code 1 se gate falhar |
+| 8.1 Structured Outputs | Done | `docs/tasks/task_14_structured_outputs.md`; agents migrated to `call_llm_json()` with fallback. |
+| 8.2 CourtListener Citation Tool | Pending | `docs/tasks/task_15_courtlistener_citation_tool.md`; verify citations and direct quotes against an external legal source. |
+| 8.3 Model Routing | Done | `docs/tasks/task_16_model_routing.md`; strong orchestrator model with cheaper/faster subagent defaults. |
+| 8.4 Eval Regression Gates | Done | `docs/tasks/task_17_eval_regression_gates.md`; eval fails when recall, precision, or hallucination gates regress. |
+| 8.5 Report Summary Buckets | Pending | `docs/tasks/task_18_report_summary_buckets.md`; separate verified issues from unverified citations in top-level stats. |
+| 8.6 Privette Overstatement Status | Pending | `docs/tasks/task_19_privette_overstatement_status.md`; represent Privette as partially supported but overstated. |
+| 8.7 Reasoning Completeness | Pending | `docs/tasks/task_20_reasoning_completeness.md`; require non-empty reasoning for every citation finding. |
+| 8.8 Judicial Memo Filtering | Pending | `docs/tasks/task_21_judicial_memo_filtering.md`; keep low-value findings out of the memo. |
 
----
+## Fixed Bugs
 
-## Bugs corrigidos
-
-| Bug | Causa | Fix |
+| Bug | Cause | Fix |
 |---|---|---|
-| Todos os agentes retornavam vazio | LLM wraps JSON em ` ```json ``` ` | `parse_json` strips fences |
-| CitationExtractor retornava 0 | `case_name: null` falhava Pydantic | `Optional[str]`, construção item-a-item |
-| CitationVerifier retornava None | `return` faltando após `if not items` | Adicionado `return VerificationList(items=items)` |
-| FactChecker retornava 0 | Trailing commas no JSON | `re.sub(r',\s*([}\]])', ...)` em `parse_json` |
-| Hallucination rate 100% | Truncamento `[:6000]` excluía evidência relevante | Passa só o `source_document` do finding |
+| Agents returned empty outputs | LLM wrapped JSON in markdown fences. | `parse_json()` strips fences. |
+| CitationExtractor returned zero items | `case_name: null` failed Pydantic validation. | `Optional[str]` plus item-by-item construction. |
+| CitationVerifier returned `None` | Missing return after `if not items`. | Added `return VerificationList(items=items)`. |
+| FactChecker returned zero items | Trailing commas broke JSON parsing. | `parse_json()` removes trailing commas. |
+| Hallucination rate was 100% | Truncation excluded relevant evidence. | Judge receives the finding's `source_document`. |
 
----
+## Current Pipeline Metrics
 
-## Métricas atuais do pipeline (última execução)
-
-| Métrica | Valor |
+| Metric | Value |
 |---|---|
 | Recall | 100.0% (6/6 flaws) |
-| Precision | 93.3% |
+| Precision | 92.3% |
 | Hallucination Rate | 0.0% |
 
-Validação mais recente executada com model routing após Task 16.
+Latest validation was run after report calibration: Privette quote/proposition separated, operational control classified as `requires_legal_analysis`, fact-check reasoning included, and eval gates passing.
 
-### Flaws capturados
-- ✓ Date discrepancy (March 14 vs 12)
-- ✓ PPE fabrication
-- ✓ Whitmore v. Delgado — fabricated
-- ✓ Kellerman v. Pacific Coast — fabricated
-- ✓ Privette quote "never liable" — quote fabricado detectado
-- ✓ Harmon directed work — controle operacional detectado
+## Captured Ground-Truth Flaws
 
----
+- Date discrepancy: March 14 in the motion vs. March 12 in police and medical records.
+- PPE fabrication: the motion says Rivera lacked PPE; support documents say he wore hard hat and harness.
+- Whitmore v. Delgado Scaffolding: likely fabricated authority.
+- Kellerman v. Pacific Coast Construction: likely fabricated authority.
+- Privette direct quote: the "never liable" quote is inaccurate.
+- Harmon directed work: operational-control evidence detected and classified for legal analysis.
 
-## Tasks concluídas na retomada
-
-1. **Verificar hallucination rate** após fix do source_document → 0.0%
-2. **Melhorar recall para 83%+** → 100.0% com Privette detectado
-3. **Estabilizar FactChecker** → Harmon directed work capturado
-4. **Task 11 — Static Report** → `generate_report.py` + HTML self-contained
-5. **Task 10 — Frontend UI** → cards estruturados em App.jsx
-6. **Task 6.1 — REFLECTION.md** → documento de tradeoffs
-
-## Próximas melhorias recomendadas
-
-1. **Task 14 — Structured Outputs**: reforça o requisito de JSON estruturado do README.
-2. **Task 15 — CourtListener Citation Tool**: maior ganho de defensabilidade para citações e quotes.
-3. **Task 16 — Model Routing**: reduz latência/custo sem enfraquecer o orquestrador.
-4. **Task 17 — Eval Regression Gates**: evita regressões de recall/hallucination ao trocar prompts/modelos.
-
----
-
-## Como retomar o trabalho
+## Resume Work
 
 ```bash
-cd backend
-
-# Rodar pipeline
-venv/bin/uvicorn main:app --port 8002 --reload
-
-# Rodar evals
-venv/bin/python3 evals/run_evals.py
-
-# Ver logs LLM
-tail -f logs/llm.log
+docker compose up -d
+docker compose exec backend python evals/run_evals.py
+docker compose exec backend python generate_report.py
+docker compose logs -f backend
 ```

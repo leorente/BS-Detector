@@ -4,6 +4,7 @@ const STATUS_COLORS = {
   likely_fabricated: '#dc2626',
   does_not_support: '#ea580c',
   inconsistent: '#dc2626',
+  requires_legal_analysis: '#9333ea',
   could_not_verify: '#6b7280',
   supports: '#16a34a',
   consistent: '#16a34a',
@@ -266,6 +267,12 @@ function CitationCard({ item }) {
         <StatusBadge value={item.status} />
       </div>
       <p>{item.proposition}</p>
+      {item.direct_quote && (
+        <div style={styles.panel}>
+          <span style={styles.panelLabel}>Direct quote</span>
+          <div>{item.direct_quote}</div>
+        </div>
+      )}
       <ConfidenceBar value={item.confidence} />
       <details style={styles.details}>
         <summary style={styles.summary}>Reasoning</summary>
@@ -294,6 +301,7 @@ function FactCheckCard({ item }) {
         </div>
       </div>
       <ConfidenceBar value={item.confidence} />
+      {item.reasoning && <p>{item.reasoning}</p>}
     </article>
   )
 }
@@ -315,7 +323,9 @@ function ScoredFindingCard({ item }) {
 
 function ReportView({ report }) {
   const citationFindings = useMemo(
-    () => [...(report.citation_findings || [])].sort((a, b) => Number(b.confidence || 0) - Number(a.confidence || 0)),
+    () => [...(report.citation_findings || [])]
+      .filter((item) => item.status !== 'supports')
+      .sort((a, b) => Number(b.confidence || 0) - Number(a.confidence || 0)),
     [report],
   )
   const factChecks = useMemo(

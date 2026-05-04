@@ -2,15 +2,15 @@
 
 **Status:** DONE  
 **File:** `backend/models/schemas.py`  
-**Depends on:** nothing
+**Depends on:** Nothing
 
-## O que implementar
+## Goal
 
-Todos os contratos de dados entre agentes. Nenhum agente troca strings cruas — só modelos Pydantic.
+Define every data contract exchanged between agents. Agents should pass Pydantic models, not raw strings.
 
-## Modelos
+## Models
 
-| Modelo | Produzido por | Consumido por |
+| Model | Produced by | Consumed by |
 |---|---|---|
 | `Citation` / `CitationList` | CitationExtractor | CitationVerifier |
 | `CitationVerification` / `VerificationList` | CitationVerifier | ConfidenceScorer |
@@ -18,10 +18,11 @@ Todos os contratos de dados entre agentes. Nenhum agente troca strings cruas —
 | `ScoredFinding` / `ScoredReport` | ConfidenceScorer | JudicialMemo, Orchestrator |
 | `VerificationReport` | Orchestrator | API `/analyze` |
 
-## Campos críticos
+## Critical Fields
 
-- `CitationVerification.status`: `Literal["supports", "does_not_support", "likely_fabricated", "could_not_verify"]`
-- `FactCheck.finding`: `Literal["consistent", "inconsistent", "could_not_verify"]`
-- `ScoredFinding.severity`: `Literal["critical", "high", "medium", "low"]`
-- `ScoredFinding.source_finding`: `Union[CitationVerification, FactCheck]`
-- `VerificationReport.pipeline_errors`: lista de erros de agentes — nunca vazia silenciosamente
+- `CitationVerification.status`: legal-support status for each citation.
+- `CitationVerification.quote_accurate`: direct-quote accuracy when the motion attributes quoted language to an authority.
+- `FactCheck.finding`: factual status, including `requires_legal_analysis` for operational-control issues.
+- `ScoredFinding.severity`: deterministic issue severity.
+- `ScoredFinding.source_finding`: original citation or fact-check payload.
+- `VerificationReport.pipeline_errors`: visible agent failures; errors should not disappear silently.

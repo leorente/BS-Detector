@@ -13,6 +13,7 @@ STATUS_COLORS = {
     "likely_fabricated": "#dc2626",
     "inconsistent": "#dc2626",
     "does_not_support": "#ea580c",
+    "requires_legal_analysis": "#9333ea",
     "could_not_verify": "#6b7280",
     "supports": "#16a34a",
     "consistent": "#16a34a",
@@ -51,23 +52,25 @@ def _render_summary(report) -> str:
 
 def _render_citations(report) -> str:
     rows = []
-    for item in report.citation_findings:
+    flagged = [item for item in report.citation_findings if item.status != "supports"]
+    for item in flagged:
         rows.append(
             "<tr>"
             f"<td>{_esc(item.case_name or item.citation_string)}</td>"
             f"<td>{_esc(item.proposition)}</td>"
+            f"<td>{_esc(item.direct_quote)}</td>"
             f"<td>{_badge(item.status)}</td>"
             f"<td>{_pct(item.confidence)}</td>"
             f"<td>{_esc(item.reasoning)}</td>"
             f"<td>{_esc(item.quote_issues)}</td>"
             "</tr>"
         )
-    body = "\n".join(rows) or '<tr><td colspan="6">No citations analyzed.</td></tr>'
+    body = "\n".join(rows) or '<tr><td colspan="7">No citation findings flagged.</td></tr>'
     return f"""
 <h2>Citation Findings</h2>
 <table>
   <thead>
-    <tr><th>Case</th><th>Proposition</th><th>Status</th><th>Confidence</th><th>Reasoning</th><th>Quote issues</th></tr>
+    <tr><th>Case</th><th>Proposition</th><th>Direct quote</th><th>Status</th><th>Confidence</th><th>Reasoning</th><th>Quote issues</th></tr>
   </thead>
   <tbody>{body}</tbody>
 </table>
@@ -83,14 +86,15 @@ def _render_fact_checks(report) -> str:
             f"<td><strong>{_esc(item.source_document)}</strong><br>{_esc(item.evidence)}</td>"
             f"<td>{_badge(item.finding)}</td>"
             f"<td>{_pct(item.confidence)}</td>"
+            f"<td>{_esc(item.reasoning)}</td>"
             "</tr>"
         )
-    body = "\n".join(rows) or '<tr><td colspan="4">No fact checks run.</td></tr>'
+    body = "\n".join(rows) or '<tr><td colspan="5">No fact checks run.</td></tr>'
     return f"""
 <h2>Fact Checks</h2>
 <table>
   <thead>
-    <tr><th>MSJ claim</th><th>Evidence</th><th>Finding</th><th>Confidence</th></tr>
+    <tr><th>MSJ claim</th><th>Evidence</th><th>Finding</th><th>Confidence</th><th>Reasoning</th></tr>
   </thead>
   <tbody>{body}</tbody>
 </table>

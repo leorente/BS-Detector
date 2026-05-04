@@ -312,6 +312,14 @@ class Pipeline:
                 }
 
             if name == "generate_judicial_memo":
+                if self._memo:
+                    return {
+                        "status": "ok",
+                        "cached": True,
+                        "elapsed_ms": round((time.monotonic() - started) * 1000),
+                        "memo_length_words": len(self._memo.split()),
+                        "memo_preview": self._memo[:240],
+                    }
                 self._memo = self._memo_agent.run(self._scored)
                 return {
                     "status": "ok",

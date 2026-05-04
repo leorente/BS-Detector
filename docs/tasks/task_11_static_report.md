@@ -2,33 +2,31 @@
 
 **Status:** DONE  
 **File:** `backend/generate_report.py`  
-**Depends on:** Task 07 (Orchestrator)
+**Depends on:** Task 07
 
-## Responsabilidade
+## Responsibility
 
-Script standalone que roda o pipeline e grava o relatório como `reports/report_<timestamp>.json` e `reports/report_latest.html` — permite revisar o output sem frontend rodando.
+Provide a standalone script that runs the pipeline and writes both a timestamped JSON report and a self-contained HTML report. This allows report review without the frontend.
 
 ## Usage
 
 ```bash
-cd backend
-python generate_report.py
-# Abre reports/report_latest.html no browser
+docker compose exec backend python generate_report.py
 ```
 
-## O que gerar
+## Outputs
 
-1. `reports/report_<timestamp>.json` — VerificationReport completo serializado
-2. `reports/report_latest.html` — HTML self-contained com:
-   - Summary stats (cards no topo)
-   - Judicial memo em destaque
-   - Tabela de citation findings com status colorido
-   - Tabela de fact checks com claim vs evidence
-   - Lista de scored findings por confidence
-   - Pipeline errors se houver
+1. `reports/report_<timestamp>.json`: complete serialized `VerificationReport`.
+2. `reports/report_latest.html`: self-contained HTML with:
+   - Top summary stats.
+   - Judicial memo.
+   - Citation findings with colored status badges.
+   - Fact checks with claim/evidence/reasoning.
+   - Top scored findings by confidence.
+   - Pipeline errors, if any.
 
-## HTML sem dependências externas
+## HTML Requirements
 
-- CSS inline, zero JS frameworks
-- Cores de status: vermelho (#dc2626) para fabricated/inconsistent, laranja (#ea580c) para does_not_support, cinza (#6b7280) para could_not_verify, verde (#16a34a) para supports/consistent
-- Print-friendly (sem backgrounds em @media print)
+- Inline CSS and no JavaScript framework.
+- Status colors: red for fabricated/inconsistent, orange for does-not-support, gray for could-not-verify, green for supports/consistent, purple for requires-legal-analysis.
+- Print-friendly layout.

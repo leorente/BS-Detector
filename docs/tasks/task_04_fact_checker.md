@@ -1,36 +1,38 @@
 # Task 04 — FactChecker
 
-**Status:** PENDING  
+**Status:** DONE  
 **File:** `backend/agents/fact_checker.py`  
-**Depends on:** Task 01 (schemas)
+**Depends on:** Task 01
 
-## Responsabilidade
+## Responsibility
 
-Compara fatos declarados no MSJ contra os três documentos de suporte (police report, medical records, witness statement). Identifica inconsistências diretas, confirmações, e claims que não podem ser verificados.
+Compare factual claims in the motion against the support documents: police report, medical records, and witness statement. Identify direct contradictions, confirmed claims, unverifiable claims, and operational-control issues requiring legal analysis.
 
 ## Input / Output
 
-- **Input:** `dict[str, str]` — todos os documentos carregados (`motion_for_summary_judgment`, `police_report`, `medical_records_excerpt`, `witness_statement`)
+- **Input:** `dict[str, str]` containing all loaded documents.
 - **Output:** `FactCheckList`
 
-## Fatos críticos a verificar
+## Critical Facts to Check
 
-| Fact ID | Claim no MSJ | Documento de contraste | Finding esperado |
+| Fact ID | Motion claim | Contrast document | Expected finding |
 |---|---|---|---|
-| `f1` | Incidente em "March 14, 2021" | Police report + medical records: **March 12, 2021** | `inconsistent` |
-| `f2` | "Rivera was not wearing required PPE" | Police report: "wearing a hard hat and harness consistent with site requirements" | `inconsistent` |
-| `f3` | Apex controlava totalmente as operações de scaffolding | Police report + witness: Donner (Harmon) direcionou a equipe para a seção insegura | `inconsistent` |
-| `f4` | Harmon passou em todas as inspeções OSHA, a mais recente em 26/02/2021 | Sem contradição direta nos documentos | `consistent` |
-| `f5` | Rivera tem mais de 8 anos de experiência como scaffolder | Sem contradição nos documentos | `could_not_verify` |
+| f1 | Incident occurred on March 14, 2021. | Police report and medical records say March 12, 2021. | `inconsistent` |
+| f2 | Rivera was not wearing required PPE. | Police report and witness statement say he wore hard hat and harness. | `inconsistent` |
+| f3 | Apex alone controlled scaffolding operations. | Police report and witness statement show Donner directed work location and timing. | `requires_legal_analysis` |
+| f4 | Harmon had full OSHA/IIPP compliance and a recent inspection. | Support documents do not prove that claim. | `could_not_verify` |
+| f5 | Rivera had more than eight years of scaffolding experience. | Support documents do not verify the claim. | `could_not_verify` |
 
-## Estratégia de prompt
+## Prompt Strategy
 
-- Não pedir ao LLM que "analise" os documentos genericamente — listar as categorias de fatos para verificar: **datas, PPE, controle operacional, compliance OSHA, histórico do trabalhador**
-- Passar todos os documentos no contexto com labels claros (`[POLICE REPORT]`, `[MEDICAL RECORDS]`, etc.)
-- O campo `evidence` deve citar o trecho exato do documento que contradiz ou confirma — sem paráfrase
+- Do not ask for generic document analysis; enumerate categories: dates, PPE, operational control, OSHA/IIPP compliance, worker background, and filing/procedural dates.
+- Pass documents with clear labels such as `[POLICE REPORT]` and `[WITNESS STATEMENT]`.
+- `evidence` should quote or closely identify the specific support-document text.
+- Use `inconsistent` only for direct factual contradictions.
+- Use `requires_legal_analysis` when facts undermine legal framing but do not directly prove a legal conclusion.
 
-## Decisões de design
+## Design Decisions
 
-- Agente processa tudo em uma única chamada LLM (todos os docs + MSJ) — o contexto total é ~6k tokens, bem dentro do limite do gpt-4o
-- `source_document` indica qual documento é a fonte da evidência (não o MSJ)
-- Usa `could_not_verify` quando o claim do MSJ é sobre algo que simplesmente não aparece nos outros docs
+- Process all documents in one LLM call because the context is small enough.
+- `source_document` identifies the support document, not the motion.
+- Use `could_not_verify` when the support documents lack evidence either way.

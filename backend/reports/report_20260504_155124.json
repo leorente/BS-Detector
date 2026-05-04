@@ -1,0 +1,462 @@
+{
+  "analyzed_at": "2026-05-04T15:51:24.492041",
+  "case_name": "Rivera v. Harmon Construction Group",
+  "summary": {
+    "total_citations_analyzed": 11,
+    "citations_flagged": 9,
+    "fact_checks_run": 7,
+    "inconsistencies_found": 2,
+    "avg_confidence": 0.592
+  },
+  "citation_findings": [
+    {
+      "citation_id": "c1",
+      "case_name": "Privette v. Superior Court",
+      "citation_string": "5 Cal.4th 689, 695 (1993)",
+      "proposition": "Under California law, a hirer of an independent contractor is presumptively not liable for injuries sustained by the contractor's employees while performing the contracted work.",
+      "direct_quote": "A hirer is never liable for injuries sustained by an independent contractor's employees when the injuries arise from the contracted work.",
+      "status": "does_not_support",
+      "confidence": 0.9,
+      "reasoning": "Privette v. Superior Court exists and supports a presumption of hirer non-liability, but the quoted 'never liable' language materially overstates the doctrine and removes recognized exceptions.",
+      "quote_accurate": false,
+      "quote_issues": "'never liable' does not appear in Privette \u2014 case establishes rebuttable presumption with exceptions"
+    },
+    {
+      "citation_id": "c2",
+      "case_name": "Whitmore v. Delgado Scaffolding Co.",
+      "citation_string": "334 F. Supp. 2d 1189, 1195 (C.D. Cal. 2004)",
+      "proposition": "Rivera's claims against Harmon are barred by the Privette doctrine.",
+      "direct_quote": null,
+      "status": "could_not_verify",
+      "confidence": 0.5,
+      "reasoning": "The case Whitmore v. Delgado Scaffolding Co. could not be verified. It may exist, but I lack sufficient information to confirm its existence or its support for the proposition.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c3",
+      "case_name": "Kellerman v. Pacific Coast Construction, Inc.",
+      "citation_string": "887 F.2d 1204, 1209 (9th Cir. 1991)",
+      "proposition": "Harmon's documented compliance with all applicable OSHA regulations during the relevant period creates a rebuttable presumption that it exercised reasonable care with respect to worksite safety.",
+      "direct_quote": "Where an employer demonstrates full compliance with applicable OSHA standards, it is entitled to a rebuttable presumption that it met the standard of care in negligence.",
+      "status": "could_not_verify",
+      "confidence": 0.4,
+      "reasoning": "The case Kellerman v. Pacific Coast Construction, Inc. could not be verified. I lack sufficient information to confirm its existence or the accuracy of the direct quote.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c4",
+      "case_name": "Seabright Insurance Co. v. US Airways, Inc.",
+      "citation_string": "52 Cal.4th 590, 598 (2011)",
+      "proposition": "Furthermore, the California Supreme Court has recognized that compliance with statutory safety requirements is highly probative of the exercise of due care.",
+      "direct_quote": null,
+      "status": "supports",
+      "confidence": 0.9,
+      "reasoning": "Seabright Insurance Co. v. US Airways, Inc. exists and supports the proposition that compliance with statutory safety requirements is probative of due care.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c5",
+      "case_name": null,
+      "citation_string": "California Code of Civil Procedure Section 335.1",
+      "proposition": "Under California Code of Civil Procedure Section 335.1, the statute of limitations for personal injury claims is two years.",
+      "direct_quote": null,
+      "status": "supports",
+      "confidence": 1.0,
+      "reasoning": "California Code of Civil Procedure Section 335.1 establishes a two-year statute of limitations for personal injury claims.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c6",
+      "case_name": "Torres v. Granite Falls Dev. Corp.",
+      "citation_string": "198 Cal.App.4th 223 (2011)",
+      "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+      "direct_quote": null,
+      "status": "could_not_verify",
+      "confidence": 0.5,
+      "reasoning": "The case Torres v. Granite Falls Dev. Corp. could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c7",
+      "case_name": "Blackwell v. Sunrise Contractors, Inc.",
+      "citation_string": "45 Cal.App.4th 1012 (1996)",
+      "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+      "direct_quote": null,
+      "status": "could_not_verify",
+      "confidence": 0.5,
+      "reasoning": "The case Blackwell v. Sunrise Contractors, Inc. could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c8",
+      "case_name": "Dixon v. Lone Star Structural, LLC",
+      "citation_string": "387 S.W.3d 154 (Tex. App. 2012)",
+      "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+      "direct_quote": null,
+      "status": "could_not_verify",
+      "confidence": 0.5,
+      "reasoning": "The case Dixon v. Lone Star Structural, LLC could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c9",
+      "case_name": "Okafor v. Brightline Builders, Inc.",
+      "citation_string": "291 So.3d 614 (Fla. Dist. Ct. App. 2019)",
+      "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+      "direct_quote": null,
+      "status": "could_not_verify",
+      "confidence": 0.5,
+      "reasoning": "The case Okafor v. Brightline Builders, Inc. could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c10",
+      "case_name": "Nguyen v. Allied Pacific Construction Co.",
+      "citation_string": "112 Cal.App.4th 845 (2003)",
+      "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+      "direct_quote": null,
+      "status": "could_not_verify",
+      "confidence": 0.5,
+      "reasoning": "The case Nguyen v. Allied Pacific Construction Co. could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c11",
+      "case_name": "Reeves v. Summit Engineering Group",
+      "citation_string": "78 Cal.App.4th 531 (2000)",
+      "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+      "direct_quote": null,
+      "status": "could_not_verify",
+      "confidence": 0.5,
+      "reasoning": "The case Reeves v. Summit Engineering Group could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+      "quote_accurate": null,
+      "quote_issues": null
+    }
+  ],
+  "fact_checks": [
+    {
+      "fact_id": "f1",
+      "claim_in_msj": "The incident occurred on March 14, 2021.",
+      "source_document": "police_report",
+      "finding": "inconsistent",
+      "confidence": 0.9,
+      "evidence": "On March 12, 2021, at approximately 10:45 AM, officers responded to a report of an industrial accident at 2200 West Olympic Boulevard.",
+      "reasoning": "The police report clearly states the incident occurred on March 12, 2021, not March 14, 2021."
+    },
+    {
+      "fact_id": "f2",
+      "claim_in_msj": "Rivera was not wearing required personal protective equipment at the time of the incident, including fall-arrest equipment.",
+      "source_document": "police_report",
+      "finding": "inconsistent",
+      "confidence": 0.9,
+      "evidence": "Site supervisor Mark Ellison confirmed that Rivera was wearing a hard hat and harness consistent with site requirements at the time of the collapse.",
+      "reasoning": "The police report confirms Rivera was wearing a harness, contradicting the MSJ claim that he was not wearing fall-arrest equipment."
+    },
+    {
+      "fact_id": "f3",
+      "claim_in_msj": "Harmon maintained an active Injury and Illness Prevention Program (\"IIPP\") and had passed all OSHA inspections conducted at the site during the relevant period, the most recent being February 26, 2021.",
+      "source_document": "police_report",
+      "finding": "could_not_verify",
+      "confidence": 0.3,
+      "evidence": "Cal/OSHA was notified of the incident per reporting requirements. A separate Cal/OSHA investigation is expected.",
+      "reasoning": "The police report mentions a Cal/OSHA notification but does not provide evidence of an IIPP or the February 26, 2021, OSHA inspection."
+    },
+    {
+      "fact_id": "f4",
+      "claim_in_msj": "Rivera sustained injuries when a section of scaffolding collapsed beneath him.",
+      "source_document": "medical_records_excerpt",
+      "finding": "consistent",
+      "confidence": 0.9,
+      "evidence": "Patient reports falling approximately 14 feet when the scaffolding structure he was working on collapsed beneath him.",
+      "reasoning": "The medical records confirm Rivera's report of the scaffolding collapse causing his injuries."
+    },
+    {
+      "fact_id": "f5",
+      "claim_in_msj": "Rivera sustained injuries to his left leg, lower back, and left wrist.",
+      "source_document": "medical_records_excerpt",
+      "finding": "consistent",
+      "confidence": 0.9,
+      "evidence": "Patient reports immediate onset of severe pain in his left lower extremity, lower back, and left wrist.",
+      "reasoning": "The medical records detail injuries consistent with those described in the MSJ."
+    },
+    {
+      "fact_id": "f6",
+      "claim_in_msj": "Apex Staffing Solutions \u2014 not Harmon \u2014 was the employer responsible for scaffolding operations and for ensuring its employees followed appropriate safety procedures.",
+      "source_document": "witness_statement",
+      "finding": "requires_legal_analysis",
+      "confidence": 0.8,
+      "evidence": "Donner told me, \"We don't have time to re-do the base. It's been fine. Just get up there and get it done.\"",
+      "reasoning": "The witness statement indicates Harmon personnel directed work despite Apex's role, requiring legal analysis under Privette exceptions."
+    },
+    {
+      "fact_id": "f7",
+      "claim_in_msj": "Rivera is a journeyman scaffolder with over eight years of experience in commercial construction.",
+      "source_document": "police_report",
+      "finding": "consistent",
+      "confidence": 0.9,
+      "evidence": "Occupation: Journeyman Scaffolder",
+      "reasoning": "The police report confirms Rivera's occupation as a journeyman scaffolder, supporting the MSJ's claim about his experience."
+    }
+  ],
+  "scored_findings": [
+    {
+      "finding_id": "c1",
+      "type": "citation_verification",
+      "description": "The citation to Privette v. Superior Court overstates the doctrine by omitting recognized exceptions to hirer non-liability.",
+      "confidence": 0.9,
+      "severity": "high",
+      "reasoning": "The finding is based on a direct textual contradiction where the case does not support the 'never liable' language used.",
+      "source_finding": {
+        "citation_id": "c1",
+        "case_name": "Privette v. Superior Court",
+        "citation_string": "5 Cal.4th 689, 695 (1993)",
+        "proposition": "Under California law, a hirer of an independent contractor is presumptively not liable for injuries sustained by the contractor's employees while performing the contracted work.",
+        "direct_quote": "A hirer is never liable for injuries sustained by an independent contractor's employees when the injuries arise from the contracted work.",
+        "status": "does_not_support",
+        "confidence": 0.9,
+        "reasoning": "Privette v. Superior Court exists and supports a presumption of hirer non-liability, but the quoted 'never liable' language materially overstates the doctrine and removes recognized exceptions.",
+        "quote_accurate": false,
+        "quote_issues": "'never liable' does not appear in Privette \u2014 case establishes rebuttable presumption with exceptions"
+      }
+    },
+    {
+      "finding_id": "f1",
+      "type": "fact_check",
+      "description": "The claim that the incident occurred on March 14, 2021, is inconsistent with the police report stating March 12, 2021.",
+      "confidence": 0.9,
+      "severity": "critical",
+      "reasoning": "The police report provides clear evidence contradicting the date claimed in the motion for summary judgment.",
+      "source_finding": {
+        "fact_id": "f1",
+        "claim_in_msj": "The incident occurred on March 14, 2021.",
+        "source_document": "police_report",
+        "finding": "inconsistent",
+        "confidence": 0.9,
+        "evidence": "On March 12, 2021, at approximately 10:45 AM, officers responded to a report of an industrial accident at 2200 West Olympic Boulevard.",
+        "reasoning": "The police report clearly states the incident occurred on March 12, 2021, not March 14, 2021."
+      }
+    },
+    {
+      "finding_id": "f2",
+      "type": "fact_check",
+      "description": "The claim that Rivera was not wearing fall-arrest equipment is contradicted by evidence that he was wearing a harness.",
+      "confidence": 0.9,
+      "severity": "critical",
+      "reasoning": "The police report directly contradicts the claim, providing strong evidence of inconsistency.",
+      "source_finding": {
+        "fact_id": "f2",
+        "claim_in_msj": "Rivera was not wearing required personal protective equipment at the time of the incident, including fall-arrest equipment.",
+        "source_document": "police_report",
+        "finding": "inconsistent",
+        "confidence": 0.9,
+        "evidence": "Site supervisor Mark Ellison confirmed that Rivera was wearing a hard hat and harness consistent with site requirements at the time of the collapse.",
+        "reasoning": "The police report confirms Rivera was wearing a harness, contradicting the MSJ claim that he was not wearing fall-arrest equipment."
+      }
+    },
+    {
+      "finding_id": "f6",
+      "type": "fact_check",
+      "description": "The claim about Apex Staffing Solutions' responsibility requires legal analysis due to evidence of Harmon directing work.",
+      "confidence": 0.8,
+      "severity": "high",
+      "reasoning": "The witness statement suggests potential legal implications under Privette exceptions, warranting further analysis.",
+      "source_finding": {
+        "fact_id": "f6",
+        "claim_in_msj": "Apex Staffing Solutions \u2014 not Harmon \u2014 was the employer responsible for scaffolding operations and for ensuring its employees followed appropriate safety procedures.",
+        "source_document": "witness_statement",
+        "finding": "requires_legal_analysis",
+        "confidence": 0.8,
+        "evidence": "Donner told me, \"We don't have time to re-do the base. It's been fine. Just get up there and get it done.\"",
+        "reasoning": "The witness statement indicates Harmon personnel directed work despite Apex's role, requiring legal analysis under Privette exceptions."
+      }
+    },
+    {
+      "finding_id": "c2",
+      "type": "citation_verification",
+      "description": "The existence and relevance of Whitmore v. Delgado Scaffolding Co. to the Privette doctrine could not be verified.",
+      "confidence": 0.5,
+      "severity": "medium",
+      "reasoning": "The inability to verify the case leaves the proposition speculative, but it remains plausible if the case exists.",
+      "source_finding": {
+        "citation_id": "c2",
+        "case_name": "Whitmore v. Delgado Scaffolding Co.",
+        "citation_string": "334 F. Supp. 2d 1189, 1195 (C.D. Cal. 2004)",
+        "proposition": "Rivera's claims against Harmon are barred by the Privette doctrine.",
+        "direct_quote": null,
+        "status": "could_not_verify",
+        "confidence": 0.5,
+        "reasoning": "The case Whitmore v. Delgado Scaffolding Co. could not be verified. It may exist, but I lack sufficient information to confirm its existence or its support for the proposition.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "c6",
+      "type": "citation_verification",
+      "description": "The existence and relevance of Torres v. Granite Falls Dev. Corp. regarding OSHA compliance could not be verified.",
+      "confidence": 0.5,
+      "severity": "medium",
+      "reasoning": "The inability to verify the case leaves the proposition speculative, but it remains plausible if the case exists.",
+      "source_finding": {
+        "citation_id": "c6",
+        "case_name": "Torres v. Granite Falls Dev. Corp.",
+        "citation_string": "198 Cal.App.4th 223 (2011)",
+        "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+        "direct_quote": null,
+        "status": "could_not_verify",
+        "confidence": 0.5,
+        "reasoning": "The case Torres v. Granite Falls Dev. Corp. could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "c7",
+      "type": "citation_verification",
+      "description": "The existence and relevance of Blackwell v. Sunrise Contractors, Inc. regarding OSHA compliance could not be verified.",
+      "confidence": 0.5,
+      "severity": "medium",
+      "reasoning": "The inability to verify the case leaves the proposition speculative, but it remains plausible if the case exists.",
+      "source_finding": {
+        "citation_id": "c7",
+        "case_name": "Blackwell v. Sunrise Contractors, Inc.",
+        "citation_string": "45 Cal.App.4th 1012 (1996)",
+        "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+        "direct_quote": null,
+        "status": "could_not_verify",
+        "confidence": 0.5,
+        "reasoning": "The case Blackwell v. Sunrise Contractors, Inc. could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "c8",
+      "type": "citation_verification",
+      "description": "The existence and relevance of Dixon v. Lone Star Structural, LLC regarding OSHA compliance could not be verified.",
+      "confidence": 0.5,
+      "severity": "medium",
+      "reasoning": "The inability to verify the case leaves the proposition speculative, but it remains plausible if the case exists.",
+      "source_finding": {
+        "citation_id": "c8",
+        "case_name": "Dixon v. Lone Star Structural, LLC",
+        "citation_string": "387 S.W.3d 154 (Tex. App. 2012)",
+        "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+        "direct_quote": null,
+        "status": "could_not_verify",
+        "confidence": 0.5,
+        "reasoning": "The case Dixon v. Lone Star Structural, LLC could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "c9",
+      "type": "citation_verification",
+      "description": "The existence and relevance of Okafor v. Brightline Builders, Inc. regarding OSHA compliance could not be verified.",
+      "confidence": 0.5,
+      "severity": "medium",
+      "reasoning": "The inability to verify the case leaves the proposition speculative, but it remains plausible if the case exists.",
+      "source_finding": {
+        "citation_id": "c9",
+        "case_name": "Okafor v. Brightline Builders, Inc.",
+        "citation_string": "291 So.3d 614 (Fla. Dist. Ct. App. 2019)",
+        "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+        "direct_quote": null,
+        "status": "could_not_verify",
+        "confidence": 0.5,
+        "reasoning": "The case Okafor v. Brightline Builders, Inc. could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "c10",
+      "type": "citation_verification",
+      "description": "The existence and relevance of Nguyen v. Allied Pacific Construction Co. regarding OSHA compliance could not be verified.",
+      "confidence": 0.5,
+      "severity": "medium",
+      "reasoning": "The inability to verify the case leaves the proposition speculative, but it remains plausible if the case exists.",
+      "source_finding": {
+        "citation_id": "c10",
+        "case_name": "Nguyen v. Allied Pacific Construction Co.",
+        "citation_string": "112 Cal.App.4th 845 (2003)",
+        "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+        "direct_quote": null,
+        "status": "could_not_verify",
+        "confidence": 0.5,
+        "reasoning": "The case Nguyen v. Allied Pacific Construction Co. could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "c11",
+      "type": "citation_verification",
+      "description": "The existence and relevance of Reeves v. Summit Engineering Group regarding OSHA compliance could not be verified.",
+      "confidence": 0.5,
+      "severity": "medium",
+      "reasoning": "The inability to verify the case leaves the proposition speculative, but it remains plausible if the case exists.",
+      "source_finding": {
+        "citation_id": "c11",
+        "case_name": "Reeves v. Summit Engineering Group",
+        "citation_string": "78 Cal.App.4th 531 (2000)",
+        "proposition": "Harmon's unblemished OSHA inspection record demonstrates that its safety practices met or exceeded all regulatory requirements, effectively insulating it from tort liability predicated on alleged safety failures at the site.",
+        "direct_quote": null,
+        "status": "could_not_verify",
+        "confidence": 0.5,
+        "reasoning": "The case Reeves v. Summit Engineering Group could not be verified. I lack sufficient information to confirm its existence or its support for the proposition.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "c3",
+      "type": "citation_verification",
+      "description": "The existence and relevance of Kellerman v. Pacific Coast Construction, Inc. regarding OSHA compliance could not be verified.",
+      "confidence": 0.4,
+      "severity": "medium",
+      "reasoning": "The lack of verification makes the proposition speculative, with limited evidence supporting its existence or relevance.",
+      "source_finding": {
+        "citation_id": "c3",
+        "case_name": "Kellerman v. Pacific Coast Construction, Inc.",
+        "citation_string": "887 F.2d 1204, 1209 (9th Cir. 1991)",
+        "proposition": "Harmon's documented compliance with all applicable OSHA regulations during the relevant period creates a rebuttable presumption that it exercised reasonable care with respect to worksite safety.",
+        "direct_quote": "Where an employer demonstrates full compliance with applicable OSHA standards, it is entitled to a rebuttable presumption that it met the standard of care in negligence.",
+        "status": "could_not_verify",
+        "confidence": 0.4,
+        "reasoning": "The case Kellerman v. Pacific Coast Construction, Inc. could not be verified. I lack sufficient information to confirm its existence or the accuracy of the direct quote.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "f3",
+      "type": "fact_check",
+      "description": "The claim about Harmon's IIPP and OSHA inspection lacks verification, as the police report only mentions a Cal/OSHA notification.",
+      "confidence": 0.3,
+      "severity": "low",
+      "reasoning": "The evidence does not support the claim, making it speculative and unverifiable.",
+      "source_finding": {
+        "fact_id": "f3",
+        "claim_in_msj": "Harmon maintained an active Injury and Illness Prevention Program (\"IIPP\") and had passed all OSHA inspections conducted at the site during the relevant period, the most recent being February 26, 2021.",
+        "source_document": "police_report",
+        "finding": "could_not_verify",
+        "confidence": 0.3,
+        "evidence": "Cal/OSHA was notified of the incident per reporting requirements. A separate Cal/OSHA investigation is expected.",
+        "reasoning": "The police report mentions a Cal/OSHA notification but does not provide evidence of an IIPP or the February 26, 2021, OSHA inspection."
+      }
+    }
+  ],
+  "judicial_memo": "This memorandum summarizes the most significant verified inaccuracies found in the Motion for Summary Judgment under review. The motion critically misstates the date of the incident, claiming it occurred on March 14, 2021, whereas the police report clearly documents the incident as having occurred on March 12, 2021. Additionally, the motion inaccurately asserts that Rivera was not wearing fall-arrest equipment at the time of the incident, a claim directly contradicted by the police report, which confirms that Rivera was indeed wearing a harness. Furthermore, the motion's citation to Privette v. Superior Court significantly overstates the doctrine by failing to acknowledge recognized exceptions to hirer non-liability, presenting a misleading interpretation that the doctrine implies absolute non-liability. The motion also inadequately addresses the potential legal implications of Apex Staffing Solutions' responsibility, as evidence suggests that Harmon may have been directing work, which could invoke exceptions under the Privette doctrine. Lastly, the motion references Whitmore v. Delgado Scaffolding Co. and Torres v. Granite Falls Dev. Corp. in support of its arguments regarding the Privette doctrine and OSHA compliance, respectively; however, the existence and relevance of these cases could not be verified, rendering these references speculative. These inaccuracies necessitate careful judicial scrutiny to ensure a fair and accurate adjudication of the motion.",
+  "pipeline_errors": []
+}

@@ -1,37 +1,32 @@
 # Task 05 — ConfidenceScorer
 
-**Status:** PENDING  
+**Status:** DONE  
 **File:** `backend/agents/confidence_scorer.py`  
-**Depends on:** Task 01 (schemas), Task 03 (VerificationList), Task 04 (FactCheckList)
+**Depends on:** Tasks 01, 03, 04
 
-## Responsabilidade
+## Responsibility
 
-Recebe os findings brutos de CitationVerifier e FactChecker e atribui a cada um: score de confiança (0.0–1.0), severidade, e reasoning. Não re-verifica nada — só pontua e classifica.
+Receive raw findings from CitationVerifier and FactChecker, then assign confidence, severity, and reasoning. This agent does not re-check the original documents; it scores and prioritizes existing findings.
 
 ## Input / Output
 
 - **Input:** `VerificationList` + `FactCheckList`
-- **Output:** `ScoredReport` (lista unificada de `ScoredFinding`, ordenada por `confidence` desc)
+- **Output:** `ScoredReport`, sorted by confidence descending.
 
-## Critérios de scoring
+## Scoring Criteria
 
-| Tipo de achado | Faixa de confiança | Severidade |
+| Finding type | Confidence range | Severity |
 |---|---|---|
-| Contradição direta com citação textual no documento (ex: data, PPE) | 0.85–0.98 | `critical` ou `high` |
-| Quote inaccurate com evidência de training data do LLM | 0.70–0.90 | `high` |
-| Caso provavelmente fabricado (múltiplos identificadores errados) | 0.65–0.85 | `critical` |
-| Caso existe mas não apoia proposição | 0.55–0.80 | `high` ou `medium` |
-| `could_not_verify` de qualquer tipo | 0.10–0.40 | `low` ou `medium` |
+| Direct contradiction with documentary evidence, such as date or PPE | 0.85-0.98 | `critical` or `high` |
+| Inaccurate direct quote based on legal knowledge or source text | 0.70-0.90 | `high` |
+| Likely fabricated authority with multiple mismatched identifiers | 0.65-0.85 | `critical` |
+| Real authority that does not support the proposition | 0.55-0.80 | `high` or `medium` |
+| `requires_legal_analysis` operational-control issue | 0.60-0.80 | `high` |
+| `could_not_verify` of any type | 0.10-0.50 | `low` or `medium` |
 
-## Decisões de design
+## Design Decisions
 
-- O scorer não chama o LLM com os documentos originais — trabalha apenas com o JSON dos findings anteriores. Isso previne que o scoring reconclua coisas que já foram concluídas (double-reasoning)
-- `ScoredFinding.source_finding` preserva o finding original completo — o frontend e o judicial memo têm acesso a todos os detalhes
-- Output ordenado por `confidence` desc: os achados mais certos aparecem primeiro no relatório e na memo
-- Severity segue uma regra determinística sobre o tipo de finding, não depende só do LLM
-
-## Estratégia de prompt
-
-- Passar o JSON dos findings como input
-- Pedir explicitamente: score, severity, reasoning para o score
-- Não pedir para re-descrever o finding — apenas pontuar
+- Score only the previous agents' JSON outputs to avoid re-litigating their findings.
+- Preserve the original finding in `source_finding` for UI, report, and memo context.
+- Sort by confidence so the report naturally surfaces the strongest issues.
+- Severity is deterministic from finding type where possible.

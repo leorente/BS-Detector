@@ -2,30 +2,30 @@
 
 **Status:** DONE  
 **File:** `backend/agents/citation_extractor.py`  
-**Depends on:** Task 01 (schemas)
+**Depends on:** Task 01
 
-## Responsabilidade
+## Responsibility
 
-Lê o texto bruto do MSJ e extrai todas as citações legais e quotes diretas. Não verifica nada — só mapeia o que está no documento.
+Read the raw Motion for Summary Judgment and extract all legal citations and direct quotes. This agent does not verify anything; it only maps what appears in the document.
 
 ## Input / Output
 
-- **Input:** `str` (texto do MSJ)
+- **Input:** MSJ text as `str`
 - **Output:** `CitationList`
 
-## Citações esperadas no MSJ
+## Expected MSJ Citations
 
-| # | Caso | Seção |
+| # | Authority | Section |
 |---|---|---|
-| c1 | Privette v. Superior Court, 5 Cal.4th 689 (1993) | III.A — com quote direto |
+| c1 | Privette v. Superior Court, 5 Cal.4th 689 (1993) | III.A, with direct quote |
 | c2 | Whitmore v. Delgado Scaffolding Co., 334 F. Supp. 2d 1189 (C.D. Cal. 2004) | III.A |
-| c3 | Kellerman v. Pacific Coast Construction, 887 F.2d 1204 (9th Cir. 1991) | III.B — com quote direto |
+| c3 | Kellerman v. Pacific Coast Construction, 887 F.2d 1204 (9th Cir. 1991) | III.B, with direct quote |
 | c4 | Seabright Insurance Co. v. US Airways, 52 Cal.4th 590 (2011) | III.B |
-| c5–c10 | Torres, Blackwell, Dixon, Okafor, Nguyen, Reeves | Footnote 1 |
+| c5-c10 | Torres, Blackwell, Dixon, Okafor, Nguyen, Reeves | Footnote 1 |
 
-## Decisões de design
+## Design Decisions
 
-- Campo `proposition`: copia a sentença do MSJ que introduz a citação — não interpreta, copia
-- Campo `direct_quote`: extrai o texto entre aspas atribuído ao caso; null se não houver
-- Campo `location_in_doc`: seção/subseção onde aparece (importante para o relatório final)
-- Footnotes incluídas — 7 citações no rodapé seriam ignoradas sem instrução explícita
+- `proposition` copies the sentence that introduces the citation instead of interpreting it.
+- `direct_quote` extracts quoted text attributed to the authority, or `null` when no quote exists.
+- `location_in_doc` records the section or footnote where the citation appears.
+- Footnotes are explicitly included because dense footnote citation blocks are easy to miss.

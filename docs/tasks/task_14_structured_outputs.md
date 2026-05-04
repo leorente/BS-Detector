@@ -2,55 +2,43 @@
 
 **Status:** DONE  
 **Priority:** High  
-**Afeta:** `backend/llm.py`, `backend/agents/*.py`, `backend/models/schemas.py`  
-**Depende de:** Tasks 1–9
+**Affects:** `backend/llm.py`, `backend/agents/*.py`, `backend/models/schemas.py`  
+**Depends on:** Tasks 01-09
 
-## Por que fazer
+## Why
 
-O README exige structured output e troca de dados estruturados entre agentes. Hoje o projeto já usa modelos Pydantic internamente, mas os agentes ainda dependem de prompts que pedem "Return ONLY valid JSON" e depois de `parse_json()`.
+The README requires structured output and structured data exchange between agents. The project already uses Pydantic internally, but prompt-only JSON remains vulnerable to markdown fences, trailing commas, missing keys, and unexpected shapes.
 
-Isso funciona para a prova, mas ainda permite falhas por markdown fences, trailing commas, chaves faltando ou formato inesperado. Structured Outputs torna o contrato explícito na chamada de LLM e reduz a necessidade de heurísticas de parsing.
+Structured Outputs make the LLM contract explicit and reduce reliance on parsing heuristics.
 
-## O que implementar
+## Implementation
 
-1. Criar helper em `backend/llm.py`:
-   - `call_llm_json(messages, schema, model=None) -> dict`
-   - Suportar `response_format`/JSON schema quando o modelo permitir
-   - Manter fallback para `parse_json()` se necessário
-
-2. Criar schemas JSON a partir dos modelos Pydantic:
-   - `CitationList.model_json_schema()`
-   - `VerificationList.model_json_schema()`
-   - `FactCheckList.model_json_schema()`
-   - `ScoredReport` ou formato intermediário do scorer
-
-3. Migrar agentes um por um:
+1. Add `call_llm_json()` in `backend/llm.py`.
+2. Generate JSON schemas from Pydantic models.
+3. Migrate:
    - `citation_extractor.py`
    - `citation_verifier.py`
    - `fact_checker.py`
    - `confidence_scorer.py`
+4. Keep item-by-item validation with `try/except`.
+5. Keep `parse_json()` as fallback.
 
-4. Manter construção item-a-item:
-   - Mesmo com structured output, continuar validando cada item com `try/except`
-   - Nunca deixar um item ruim derrubar o lote inteiro
+## Acceptance Criteria
 
-## Critérios de aceite
+- Agents still return Pydantic models, never raw strings.
+- Structured output is the primary path.
+- Fallback parsing remains available.
+- Eval recall remains at or above the configured gate.
+- Hallucination rate remains 0.0%.
 
-- Agentes continuam retornando modelos Pydantic, nunca strings cruas
-- `parse_json()` continua existindo como fallback, mas deixa de ser o caminho principal
-- `docker compose exec backend python evals/run_evals.py` roda com recall >= 83.3%
-- Hallucination rate permanece 0.0%
-
-## Como testar
+## Validation
 
 ```bash
 docker compose exec backend python evals/run_evals.py
 docker compose exec backend python generate_report.py
 ```
 
-## Resultado de validação
-
-Executado com `OPENAI_MODEL=gpt-4o` para ciclo rápido:
+Validated with:
 
 - Recall: 100.0%
 - Precision: 93.8%

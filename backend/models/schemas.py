@@ -24,6 +24,7 @@ class CitationVerification(BaseModel):
     case_name: Optional[str] = None
     citation_string: str
     proposition: str
+    direct_quote: Optional[str] = None
     status: Literal["supports", "does_not_support", "likely_fabricated", "could_not_verify"]
     confidence: float = Field(ge=0.0, le=1.0)
     reasoning: str
@@ -39,9 +40,10 @@ class FactCheck(BaseModel):
     fact_id: str
     claim_in_msj: str
     source_document: str
-    finding: Literal["consistent", "inconsistent", "could_not_verify"]
+    finding: Literal["consistent", "inconsistent", "requires_legal_analysis", "could_not_verify"]
     confidence: float = Field(ge=0.0, le=1.0)
     evidence: str
+    reasoning: Optional[str] = None
 
 
 class FactCheckList(BaseModel):

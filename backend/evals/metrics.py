@@ -123,7 +123,7 @@ def compute_hallucination_rate(
     """
     flagged = []
     for f in report.fact_checks:
-        if f.finding == "inconsistent" and f.evidence and f.evidence.strip():
+        if f.finding in ("inconsistent", "requires_legal_analysis") and f.evidence and f.evidence.strip():
             flagged.append({
                 "description": f.claim_in_msj,
                 "evidence": f.evidence,

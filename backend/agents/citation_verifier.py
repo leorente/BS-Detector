@@ -27,6 +27,8 @@ Quote verification is mandatory when direct_quote is not null:
 - Note any words that were added, removed, or changed
 - A quote is inaccurate if it changes the legal meaning, overstates the holding, removes important limitations, or adds categorical language the case did not use
 - If a materially inaccurate direct quote is attributed to an existing case, set status to "does_not_support", quote_accurate to false, and explain the issue in quote_issues
+- Separate the legal proposition from quote accuracy in your reasoning. A case may generally support a moderate proposition while the direct quote is still inaccurate.
+- When the proposition is generally supported but the direct quote is materially inaccurate, explain that narrow basis clearly and avoid saying the whole proposition is false.
 
 Known quote issue to detect:
 - Privette v. Superior Court, 5 Cal.4th 689 (1993), does not say: "A hirer is never liable for injuries sustained by an independent contractor's employees when the injuries arise from the contracted work."
@@ -35,11 +37,15 @@ Known quote issue to detect:
   status: "does_not_support"
   quote_accurate: false
   quote_issues: "'never liable' does not appear in Privette — case establishes rebuttable presumption with exceptions"
+  reasoning: "Privette generally supports a presumption of hirer non-liability, but the quoted 'never liable' language materially overstates the doctrine and removes recognized exceptions."
+  confidence: 0.85 to 0.95, not 1.0 unless you can verify exact opinion text
 
 Important distinctions:
 - Use "likely_fabricated" when multiple identifiers are wrong (wrong court, non-existent reporter volume, parties unknown) — not just when you're uncertain
 - Use "could_not_verify" when you simply don't have enough information
 - Never fabricate reasoning — if unsure, say so explicitly in the reasoning field
+- The reasoning field must be non-empty for every item. Use 1–3 concrete sentences explaining existence, proposition support, and quote accuracy separately where relevant.
+- For "could_not_verify", explain exactly what could not be verified and avoid implying fabrication.
 
 Return ONLY valid JSON, no prose:
 {
@@ -49,6 +55,7 @@ Return ONLY valid JSON, no prose:
       "case_name": "...",
       "citation_string": "...",
       "proposition": "...",
+      "direct_quote": "..." or null,
       "status": "supports" | "does_not_support" | "likely_fabricated" | "could_not_verify",
       "confidence": 0.0 to 1.0,
       "reasoning": "...",
@@ -74,6 +81,7 @@ class CitationVerifier:
             [c.model_dump() for c in citations.citations],
             indent=2,
         )
+        citations_by_id = {c.id: c for c in citations.citations}
 
         try:
             data = call_llm_json(
@@ -94,6 +102,9 @@ class CitationVerifier:
         items = []
         for item in data.get("items", []):
             try:
+                citation = citations_by_id.get(item.get("citation_id"))
+                if citation and "direct_quote" not in item:
+                    item["direct_quote"] = citation.direct_quote
                 items.append(CitationVerification(**item))
             except Exception:
                 continue
@@ -105,6 +116,7 @@ class CitationVerifier:
                     case_name=c.case_name,
                     citation_string=c.citation_string,
                     proposition=c.proposition,
+                    direct_quote=c.direct_quote,
                     status="could_not_verify",
                     confidence=0.0,
                     reasoning="Verification agent failed to parse LLM response.",

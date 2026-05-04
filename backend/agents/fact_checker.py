@@ -27,22 +27,27 @@ Operational control checks must be explicit and rigorous:
 - Witness statement evidence to look for includes Donner dismissing concerns and saying, "Get up there and get it done"
 
 For each fact check, assign:
-- finding: "consistent" | "inconsistent" | "could_not_verify"
+- finding: "consistent" | "inconsistent" | "requires_legal_analysis" | "could_not_verify"
   - "consistent": supporting documents corroborate the MSJ claim
-  - "inconsistent": supporting documents directly contradict the MSJ claim
+  - "inconsistent": supporting documents directly contradict a factual MSJ claim
+  - "requires_legal_analysis": supporting documents materially undermine a legal/operational inference in the MSJ, but do not directly disprove the literal factual claim
   - "could_not_verify": the claim cannot be confirmed or denied from the provided documents
 - confidence: 0.0 to 1.0
   - 0.9–1.0: explicit, direct textual contradiction or confirmation
-  - 0.6–0.9: strong implication from the documents
+  - 0.6–0.85: strong implication or requires_legal_analysis finding
   - 0.3–0.6: partial or indirect evidence
   - 0.0–0.3: very limited basis
 - evidence: copy the EXACT text from the supporting document that contradicts or confirms — do not paraphrase
 - source_document: which document contains the evidence ("police_report", "medical_records_excerpt", "witness_statement")
+- reasoning: one concise sentence explaining why this is a direct contradiction, a legal-control issue, or only unverified
 
 Rules:
-- Only flag genuine contradictions — do not flag differences in emphasis or legal interpretation
+- Only use "inconsistent" for genuine factual contradictions — do not use it for differences in emphasis or legal interpretation
+- Use "requires_legal_analysis" for operational-control and Privette-adjacent issues where the documents show Harmon personnel directed timing/location or ignored safety concerns, but responsibility/control is not a simple binary fact
+- For the Apex/Harmon scaffolding-control issue, do not say Donner directing the crew proves Apex had no responsibility. Instead, say the evidence materially undermines the MSJ's total-control framing and requires legal analysis under Privette exceptions
 - If multiple documents contradict the same claim, create one fact check per document
 - Use "could_not_verify" when the claim is about something absent from all three supporting documents
+- For OSHA/IIPP/inspection claims absent from the documents, use "could_not_verify" and explain that the provided documents do not corroborate the IIPP or February 26, 2021 OSHA inspection claim; do not imply the claim is false without evidence
 - Never invent evidence — if no direct quote exists, lower the confidence
 
 Return ONLY valid JSON:
@@ -52,9 +57,10 @@ Return ONLY valid JSON:
       "fact_id": "f1",
       "claim_in_msj": "...",
       "source_document": "police_report" | "medical_records_excerpt" | "witness_statement",
-      "finding": "consistent" | "inconsistent" | "could_not_verify",
+      "finding": "consistent" | "inconsistent" | "requires_legal_analysis" | "could_not_verify",
       "confidence": 0.0,
-      "evidence": "exact quote from source document"
+      "evidence": "exact quote from source document",
+      "reasoning": "..."
     }
   ]
 }"""

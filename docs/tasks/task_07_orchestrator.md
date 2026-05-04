@@ -1,67 +1,40 @@
 # Task 07 — Orchestrator
 
-**Status:** PENDING  
+**Status:** DONE  
 **File:** `backend/pipeline/orchestrator.py`  
-**Depends on:** Tasks 01–06 (todos os agentes)
+**Depends on:** Tasks 01-06
 
-## Responsabilidade
+## Responsibility
 
-Coordena a execução dos 5 agentes em sequência, propaga os outputs como inputs para o próximo agente, captura falhas individuais sem derrubar o pipeline, e monta o `VerificationReport` final.
+Coordinate the agents through OpenAI function calling, propagate structured outputs between tools, capture failures without crashing the full pipeline, and assemble the final `VerificationReport`.
 
-## Fluxo de execução
+## Execution Flow
 
-```
-documents (dict)
-    │
-    ├─► CitationExtractor(msj_text)  ──► CitationList
-    │                                         │
-    ├─────────────────────────────────────────┤
-    │                                         │
-    ├─► FactChecker(documents)  ──► FactCheckList
-    │                                         │
-    │   CitationVerifier(CitationList) ──► VerificationList
-    │                                         │
-    └─► ConfidenceScorer(VerificationList + FactCheckList) ──► ScoredReport
-                                              │
-                                   JudicialMemo(ScoredReport) ──► str
-                                              │
-                                   VerificationReport (output final)
+```text
+documents
+  -> CitationExtractor(msj_text) -> CitationList
+  -> CitationVerifier(CitationList) -> VerificationList
+  -> FactChecker(documents) -> FactCheckList
+  -> ConfidenceScorer(VerificationList + FactCheckList) -> ScoredReport
+  -> JudicialMemo(ScoredReport) -> str
+  -> VerificationReport
 ```
 
-## Failure handling
+## Failure Handling
 
-Cada agente é chamado via `_safe_run()`:
+- Citation extraction failure returns an empty `CitationList`.
+- Citation verification failure returns per-citation `could_not_verify` fallbacks where possible.
+- Fact-check failure returns an empty `FactCheckList`.
+- Confidence scoring failure returns an empty `ScoredReport`.
+- Memo failure returns a short fallback memo.
+- All failures are surfaced in `VerificationReport.pipeline_errors`.
 
-```python
-def _safe_run(self, agent_name, fn, fallback):
-    try:
-        return fn()
-    except Exception as e:
-        self.errors.append(f"{agent_name}: {str(e)}")
-        return fallback
-```
+## Summary Stats
 
-- Falha no `CitationExtractor` → `CitationList` vazia → `CitationVerifier` roda com lista vazia → `VerificationList` vazia
-- Falha no `FactChecker` → `FactCheckList` vazia → scorer ainda roda com verifications
-- Falha no `ConfidenceScorer` → `ScoredReport` vazio → memo nota ausência de findings
-- Todos os erros vão para `VerificationReport.pipeline_errors`
+Summary fields are calculated deterministically in the orchestrator, not by the LLM. Current report-review feedback asks for improved summary buckets that distinguish verified citation issues from unverified citations.
 
-## Summary stats
+## Design Decisions
 
-Calculados deterministicamente no orchestrador (não pelo LLM):
-
-```python
-ReportSummary(
-    total_citations_analyzed=len(verifications.items),
-    citations_flagged=sum(1 for v in verifications.items if v.status != "supports"),
-    fact_checks_run=len(fact_checks.items),
-    inconsistencies_found=sum(1 for f in fact_checks.items if f.finding == "inconsistent"),
-    avg_confidence=mean([f.confidence for f in scored.items]) if scored.items else 0.0,
-)
-```
-
-## Decisões de design
-
-- CitationVerifier e FactChecker são logicamente independentes (poderiam ser async/paralelos) — implementação inicial sequencial por simplicidade; fácil migrar para `asyncio.gather` depois
-- O orchestrador não conhece os detalhes dos prompts — só instancia agentes e propaga modelos
-- `_safe_run` recebe o nome do agente como string para logging legível nos `pipeline_errors`
+- Function calling keeps tool calls observable and aligned with the multi-agent challenge requirement.
+- The orchestrator owns execution and logging, while agents own prompts and schemas.
+- CitationVerifier and FactChecker are logically independent and can later be parallelized.
