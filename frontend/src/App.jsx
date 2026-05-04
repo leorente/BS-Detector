@@ -5,7 +5,8 @@ const STATUS_COLORS = {
   inconsistent: '#dc2626',
   does_not_support: '#ea580c',
   partially_supports_but_overstated: '#d97706',
-  requires_legal_analysis: '#9333ea',
+  requires_legal_analysis: '#7c3aed',
+  partially_supported: '#ca8a04',
   could_not_verify: '#6b7280',
   supports: '#16a34a',
   consistent: '#16a34a',
@@ -245,18 +246,23 @@ function SummaryBar({ report }) {
     ['Legal Analysis Required', s.legal_analysis_required ?? 0],
     ['Critical Findings', s.critical_findings ?? 0],
     ['Unverified Citations', s.unverified_citations ?? 0],
-    ['Avg Confidence', Number(s.avg_confidence || 0).toFixed(2)],
+    ['Verified Avg Confidence', Number(s.verified_avg_confidence || 0).toFixed(2)],
   ]
 
   return (
-    <section style={styles.statsGrid}>
-      {stats.map(([label, value]) => (
-        <div key={label} style={styles.stat}>
-          <span style={styles.statLabel}>{label}</span>
-          <strong style={styles.statValue}>{value}</strong>
-        </div>
-      ))}
-    </section>
+    <>
+      <section style={styles.statsGrid}>
+        {stats.map(([label, value]) => (
+          <div key={label} style={styles.stat}>
+            <span style={styles.statLabel}>{label}</span>
+            <strong style={styles.statValue}>{value}</strong>
+          </div>
+        ))}
+      </section>
+      <p style={{ margin: '0 0 20px', fontSize: 13, color: '#6b7280' }}>
+        Overall avg confidence (all findings): <strong>{Number(s.avg_confidence || 0).toFixed(2)}</strong>
+      </p>
+    </>
   )
 }
 

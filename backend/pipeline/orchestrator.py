@@ -365,6 +365,10 @@ class Pipeline:
         critical_findings = sum(
             1 for s in self._scored.items if s.severity == "critical"
         )
+        verified_confidences = [
+            s.confidence for s in self._scored.items
+            if s.severity in {"critical", "high"}
+        ]
 
         return VerificationReport(
             summary=ReportSummary(
@@ -379,6 +383,7 @@ class Pipeline:
                 fact_inconsistencies=inconsistencies,
                 legal_analysis_required=legal_analysis_required,
                 critical_findings=critical_findings,
+                verified_avg_confidence=round(mean(verified_confidences), 2) if verified_confidences else 0.0,
             ),
             citation_findings=self._verifications.items,
             fact_checks=self._fact_checks.items,

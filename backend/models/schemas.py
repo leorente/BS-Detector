@@ -40,7 +40,7 @@ class FactCheck(BaseModel):
     fact_id: str
     claim_in_msj: str
     source_document: str
-    finding: Literal["consistent", "inconsistent", "requires_legal_analysis", "could_not_verify"]
+    finding: Literal["consistent", "inconsistent", "partially_supported", "requires_legal_analysis", "could_not_verify"]
     confidence: float = Field(ge=0.0, le=1.0)
     evidence: str
     reasoning: Optional[str] = None
@@ -77,6 +77,7 @@ class ReportSummary(BaseModel):
     fact_inconsistencies: int       # "inconsistent" fact findings
     legal_analysis_required: int    # "requires_legal_analysis" fact findings
     critical_findings: int          # scored findings with severity == "critical"
+    verified_avg_confidence: float  # avg confidence of high/critical findings only
 
 
 class VerificationReport(BaseModel):

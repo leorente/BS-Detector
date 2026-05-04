@@ -139,7 +139,7 @@ This repo implements the requested multi-agent pipeline:
 Current local eval result:
 
 - Recall: 100.0% (6/6 known flaws caught)
-- Precision: 87.5%
+- Precision: 93.3%
 - Hallucination rate: 0.0%
 
 ## Time

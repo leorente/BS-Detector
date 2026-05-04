@@ -14,7 +14,8 @@ STATUS_COLORS = {
     "inconsistent": "#dc2626",
     "does_not_support": "#ea580c",
     "partially_supports_but_overstated": "#d97706",
-    "requires_legal_analysis": "#9333ea",
+    "requires_legal_analysis": "#7c3aed",
+    "partially_supported": "#ca8a04",
     "could_not_verify": "#6b7280",
     "supports": "#16a34a",
     "consistent": "#16a34a",
@@ -38,20 +39,24 @@ def _pct(value: float) -> str:
 
 def _render_summary(report) -> str:
     s = report.summary
-    stats = [
+    primary = [
         ("Likely Fabricated", s.likely_fabricated),
         ("Citation Issues", s.verified_citation_issues),
         ("Fact Inconsistencies", s.fact_inconsistencies),
         ("Legal Analysis Required", s.legal_analysis_required),
         ("Critical Findings", s.critical_findings),
         ("Unverified Citations", s.unverified_citations),
-        ("Avg Confidence", f"{s.avg_confidence:.2f}"),
+        ("Verified Avg Confidence", f"{s.verified_avg_confidence:.2f}"),
     ]
     cards = "\n".join(
         f'<section class="stat"><span>{_esc(label)}</span><strong>{_esc(value)}</strong></section>'
-        for label, value in stats
+        for label, value in primary
     )
-    return f'<div class="stats">{cards}</div>'
+    secondary = (
+        f'<p class="overall-conf">Overall avg confidence (all findings): '
+        f'<strong>{s.avg_confidence:.2f}</strong></p>'
+    )
+    return f'<div class="stats">{cards}</div>{secondary}'
 
 
 def _render_citations(report) -> str:
@@ -158,7 +163,8 @@ def _render_html(report) -> str:
     h1 {{ margin: 0 0 4px; font-size: 32px; }}
     h2 {{ margin: 28px 0 12px; font-size: 20px; }}
     .meta {{ color: #4b5563; margin: 0; }}
-    .stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }}
+    .stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0 8px; }}
+    .overall-conf {{ margin: 0 0 20px; font-size: 13px; color: #6b7280; }}
     .stat {{ background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; }}
     .stat span {{ display: block; color: #6b7280; font-size: 13px; }}
     .stat strong {{ display: block; margin-top: 6px; font-size: 26px; }}

@@ -10,6 +10,7 @@ from models.schemas import FactCheck, FactCheckList
 _FALLBACK_FACT_REASONING: dict[str, str] = {
     "consistent": "The supporting documents corroborate this claim.",
     "inconsistent": "A supporting document directly contradicts this claim.",
+    "partially_supported": "The supporting documents confirm part of this claim, but cannot verify the specific detail asserted.",
     "requires_legal_analysis": "Supporting documents contain evidence that undermines this claim, but the legal conclusion depends on further analysis.",
     "could_not_verify": "The claim could not be confirmed or contradicted from the available supporting documents.",
 }
@@ -39,11 +40,12 @@ Operational control checks must be explicit and rigorous:
 - Witness statement evidence to look for includes Donner dismissing concerns and saying, "Get up there and get it done"
 
 For each fact check, assign:
-- finding: "consistent" | "inconsistent" | "requires_legal_analysis" | "could_not_verify"
-  - "consistent": supporting documents corroborate the MSJ claim
+- finding: "consistent" | "inconsistent" | "partially_supported" | "requires_legal_analysis" | "could_not_verify"
+  - "consistent": supporting documents fully corroborate the MSJ claim — every specific detail can be confirmed
   - "inconsistent": supporting documents directly contradict a factual MSJ claim
+  - "partially_supported": a supporting document confirms part of the claim (e.g. job title, general role) but does not verify a specific detail (e.g. years of experience, a specific qualification) — use this when the evidence is real but incomplete, not when the claim is wrong
   - "requires_legal_analysis": supporting documents materially undermine a legal/operational inference in the MSJ, but do not directly disprove the literal factual claim
-  - "could_not_verify": the claim cannot be confirmed or denied from the provided documents
+  - "could_not_verify": the claim cannot be confirmed or denied from the provided documents at all
 - confidence: 0.0 to 1.0
   - 0.9–1.0: explicit, direct textual contradiction or confirmation
   - 0.6–0.85: strong implication or requires_legal_analysis finding
@@ -54,6 +56,7 @@ For each fact check, assign:
 - reasoning: one concise sentence explaining why this is a direct contradiction, a legal-control issue, or only unverified
 
 Rules:
+- Only use "consistent" when the supporting documents confirm every specific detail in the claim, not just the general category. For example: if the MSJ claims Rivera has "over eight years of experience" and the police report only states his occupation as "Journeyman Scaffolder", use "partially_supported" — the occupation is confirmed but the years are not.
 - Only use "inconsistent" for genuine factual contradictions — do not use it for differences in emphasis or legal interpretation
 - Use "requires_legal_analysis" for operational-control and Privette-adjacent issues where the documents show Harmon personnel directed timing/location or ignored safety concerns, but responsibility/control is not a simple binary fact
 - For the Apex/Harmon scaffolding-control issue, do not say Donner directing the crew proves Apex had no responsibility. Instead, say the evidence materially undermines the MSJ's total-control framing and requires legal analysis under Privette exceptions
@@ -69,7 +72,7 @@ Return ONLY valid JSON:
       "fact_id": "f1",
       "claim_in_msj": "...",
       "source_document": "police_report" | "medical_records_excerpt" | "witness_statement",
-      "finding": "consistent" | "inconsistent" | "requires_legal_analysis" | "could_not_verify",
+      "finding": "consistent" | "inconsistent" | "partially_supported" | "requires_legal_analysis" | "could_not_verify",
       "confidence": 0.0,
       "evidence": "exact quote from source document",
       "reasoning": "..."

@@ -100,9 +100,11 @@ class FactCheck(BaseModel):
     fact_id: str
     claim_in_msj: str          # exact or paraphrased claim from MSJ
     source_document: str       # which document contradicts/confirms
-    finding: Literal["consistent", "inconsistent", "requires_legal_analysis", "could_not_verify"]
-    # requires_legal_analysis: evidence weakens the claim but legal conclusion
-    # requires additional analysis (e.g., operational control disputes)
+    finding: Literal["consistent", "inconsistent", "partially_supported", "requires_legal_analysis", "could_not_verify"]
+    # partially_supported: evidence confirms part of the claim (e.g. job title)
+    #   but cannot verify a specific detail (e.g. years of experience)
+    # requires_legal_analysis: evidence weakens a legal/operational inference
+    #   but the conclusion is not a simple factual contradiction
     confidence: float
     evidence: str              # the specific contradicting/confirming text
     reasoning: Optional[str]   # explanation of the finding
@@ -118,6 +120,24 @@ class ScoredFinding(BaseModel):
     confidence: float
     severity: Literal["critical", "high", "medium", "low"]
     source_finding: Union[CitationVerification, FactCheck]
+```
+
+### ReportSummary (top-level stats)
+
+```python
+class ReportSummary(BaseModel):
+    total_citations_analyzed: int
+    citations_flagged: int
+    fact_checks_run: int
+    inconsistencies_found: int
+    avg_confidence: float           # all findings
+    verified_citation_issues: int   # does_not_support + partially_supports_but_overstated
+    unverified_citations: int       # could_not_verify citation findings
+    likely_fabricated: int
+    fact_inconsistencies: int       # "inconsistent" only
+    legal_analysis_required: int
+    critical_findings: int
+    verified_avg_confidence: float  # avg confidence of critical + high findings only
 ```
 
 ### VerificationReport (final output)

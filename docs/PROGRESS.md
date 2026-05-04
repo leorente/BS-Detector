@@ -84,10 +84,10 @@ Backend, eval harness, static report, frontend UI, reflection, structured output
 | Metric | Value |
 |---|---|
 | Recall | 100.0% (6/6 flaws) |
-| Precision | 85.7% |
+| Precision | 93.3% |
 | Hallucination Rate | 0.0% |
 
-Latest validation was run after all Phase 8 tasks completed: `partially_supports_but_overstated` added for Privette, summary buckets added, reasoning completeness enforced, and memo filtering in place. CourtListener tool (`tools/courtlistener.py`) exists as a standalone module but is deferred — not wired into the pipeline.
+Latest validation: `partially_supported` added for over-claimed facts (experience claim now low severity instead of consistent/90%), `verified_avg_confidence` added to summary (avg confidence of high+critical findings only), and overall avg confidence shown as secondary stat so unverified citations don't drag down the headline number.
 
 ## Captured Ground-Truth Flaws
 
