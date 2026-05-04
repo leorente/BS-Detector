@@ -1,6 +1,6 @@
 # Task 10 — Frontend UI
 
-**Status:** PENDING  
+**Status:** DONE  
 **File:** `frontend/src/App.jsx`  
 **Depends on:** Task 08 (endpoint retornando report completo)
 

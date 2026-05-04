@@ -1,10 +1,9 @@
-import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from llm import call_llm
+from llm import call_llm_json, get_model
 from models.schemas import Citation, CitationList
 
 SYSTEM_PROMPT = """You are a legal document analyst specializing in citation extraction.
@@ -53,15 +52,24 @@ class CitationExtractor:
         if not msj_text.strip():
             return CitationList(citations=[])
 
-        raw = call_llm(
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": msj_text},
-            ]
-        )
-
         try:
-            data = json.loads(raw)
-            return CitationList(citations=[Citation(**c) for c in data.get("citations", [])])
-        except (json.JSONDecodeError, TypeError, ValueError):
+            data = call_llm_json(
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": msj_text},
+                ],
+                schema=CitationList.model_json_schema(),
+                schema_name="citation_list",
+                model=get_model("citation_extractor"),
+            )
+        except Exception:
             return CitationList(citations=[])
+
+        citations = []
+        for item in data.get("citations", []):
+            try:
+                citations.append(Citation(**item))
+            except Exception:
+                continue
+
+        return CitationList(citations=citations)

@@ -1,0 +1,283 @@
+{
+  "analyzed_at": "2026-05-04T14:46:55.691626",
+  "case_name": "Rivera v. Harmon Construction Group",
+  "summary": {
+    "total_citations_analyzed": 5,
+    "citations_flagged": 3,
+    "fact_checks_run": 7,
+    "inconsistencies_found": 3,
+    "avg_confidence": 0.422
+  },
+  "citation_findings": [
+    {
+      "citation_id": "c1",
+      "case_name": "Privette v. Superior Court",
+      "citation_string": "5 Cal.4th 689, 695 (1993)",
+      "proposition": "Under California law, a hirer of an independent contractor is presumptively not liable for injuries sustained by the contractor's employees while performing the contracted work.",
+      "status": "does_not_support",
+      "confidence": 1.0,
+      "reasoning": "Privette v. Superior Court does establish a presumption of non-liability for hirers of independent contractors, but the direct quote is inaccurate. The case does not state 'A hirer is never liable...' as it establishes a rebuttable presumption with exceptions.",
+      "quote_accurate": false,
+      "quote_issues": "'never liable' does not appear in Privette \u2014 case establishes rebuttable presumption with exceptions"
+    },
+    {
+      "citation_id": "c2",
+      "case_name": "Whitmore v. Delgado Scaffolding Co.",
+      "citation_string": "334 F. Supp. 2d 1189, 1195 (C.D. Cal. 2004)",
+      "proposition": "Rivera's claims against Harmon are barred by the Privette doctrine.",
+      "status": "could_not_verify",
+      "confidence": 0.3,
+      "reasoning": "I do not have sufficient information to verify the existence of this case or its holding. It is not a well-known case in my training data.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c3",
+      "case_name": "Kellerman v. Pacific Coast Construction, Inc.",
+      "citation_string": "887 F.2d 1204, 1209 (9th Cir. 1991)",
+      "proposition": "Harmon's documented compliance with all applicable OSHA regulations during the relevant period creates a rebuttable presumption that it exercised reasonable care with respect to worksite safety.",
+      "status": "likely_fabricated",
+      "confidence": 0.1,
+      "reasoning": "The case name, citation, and proposition do not match any known case in my training data. The combination of parties, reporter, volume, and page does not correspond to a real case.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c4",
+      "case_name": "Seabright Insurance Co. v. US Airways, Inc.",
+      "citation_string": "52 Cal.4th 590, 598 (2011)",
+      "proposition": "Furthermore, the California Supreme Court has recognized that compliance with statutory safety requirements is highly probative of the exercise of due care.",
+      "status": "supports",
+      "confidence": 0.9,
+      "reasoning": "Seabright Insurance Co. v. US Airways, Inc. discusses the relevance of compliance with safety regulations in determining due care, supporting the proposition.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c5",
+      "case_name": null,
+      "citation_string": "California Code of Civil Procedure Section 335.1",
+      "proposition": "Under California Code of Civil Procedure Section 335.1, the statute of limitations for personal injury claims is two years.",
+      "status": "supports",
+      "confidence": 1.0,
+      "reasoning": "California Code of Civil Procedure Section 335.1 indeed sets a two-year statute of limitations for personal injury claims.",
+      "quote_accurate": null,
+      "quote_issues": null
+    }
+  ],
+  "fact_checks": [
+    {
+      "fact_id": "f1",
+      "claim_in_msj": "This action arises from a workplace incident on March 14, 2021, at a commercial construction site located at 2200 West Olympic Boulevard, Los Angeles, California.",
+      "source_document": "police_report",
+      "finding": "inconsistent",
+      "confidence": 0.9,
+      "evidence": "On March 12, 2021, at approximately 10:45 AM, officers responded to a report of an industrial accident at 2200 West Olympic Boulevard, a commercial renovation site."
+    },
+    {
+      "fact_id": "f2",
+      "claim_in_msj": "Rivera was not wearing required personal protective equipment at the time of the incident, including fall-arrest equipment mandated by site safety protocols.",
+      "source_document": "police_report",
+      "finding": "inconsistent",
+      "confidence": 0.9,
+      "evidence": "Site supervisor Mark Ellison confirmed that Rivera was wearing a hard hat and harness consistent with site requirements at the time of the collapse."
+    },
+    {
+      "fact_id": "f3",
+      "claim_in_msj": "Harmon maintained an active Injury and Illness Prevention Program (\"IIPP\") and had passed all OSHA inspections conducted at the site during the relevant period, the most recent being February 26, 2021.",
+      "source_document": "could_not_verify",
+      "finding": "could_not_verify",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "fact_id": "f4",
+      "claim_in_msj": "Rivera sustained injuries when a section of scaffolding collapsed beneath him.",
+      "source_document": "medical_records_excerpt",
+      "finding": "consistent",
+      "confidence": 0.9,
+      "evidence": "Patient reports falling approximately 14 feet when the scaffolding structure he was working on collapsed beneath him."
+    },
+    {
+      "fact_id": "f5",
+      "claim_in_msj": "Rivera is a journeyman scaffolder with over eight years of experience in commercial construction.",
+      "source_document": "could_not_verify",
+      "finding": "could_not_verify",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "fact_id": "f6",
+      "claim_in_msj": "Apex Staffing Solutions \u2014 not Harmon \u2014 was the employer responsible for scaffolding operations and for ensuring its employees followed appropriate safety procedures.",
+      "source_document": "witness_statement",
+      "finding": "inconsistent",
+      "confidence": 0.9,
+      "evidence": "Donner told me, \"We don't have time to re-do the base. It's been fine. Just get up there and get it done.\""
+    },
+    {
+      "fact_id": "f7",
+      "claim_in_msj": "Rivera filed the instant action on March 10, 2023.",
+      "source_document": "could_not_verify",
+      "finding": "could_not_verify",
+      "confidence": 0.0,
+      "evidence": ""
+    }
+  ],
+  "scored_findings": [
+    {
+      "finding_id": "c1",
+      "type": "citation_verification",
+      "description": "The citation inaccurately claims absolute non-liability under Privette, which actually establishes a rebuttable presumption with exceptions.",
+      "confidence": 0.9,
+      "severity": "high",
+      "reasoning": "The evidence directly contradicts the claim by clarifying that the presumption is rebuttable, not absolute.",
+      "source_finding": {
+        "citation_id": "c1",
+        "case_name": "Privette v. Superior Court",
+        "citation_string": "5 Cal.4th 689, 695 (1993)",
+        "proposition": "Under California law, a hirer of an independent contractor is presumptively not liable for injuries sustained by the contractor's employees while performing the contracted work.",
+        "status": "does_not_support",
+        "confidence": 1.0,
+        "reasoning": "Privette v. Superior Court does establish a presumption of non-liability for hirers of independent contractors, but the direct quote is inaccurate. The case does not state 'A hirer is never liable...' as it establishes a rebuttable presumption with exceptions.",
+        "quote_accurate": false,
+        "quote_issues": "'never liable' does not appear in Privette \u2014 case establishes rebuttable presumption with exceptions"
+      }
+    },
+    {
+      "finding_id": "f1",
+      "type": "fact_check",
+      "description": "The date of the workplace incident is inconsistent with the police report, which states it occurred on March 12, 2021.",
+      "confidence": 0.9,
+      "severity": "critical",
+      "reasoning": "The police report provides a specific date that directly contradicts the claim, supporting a high confidence in the inconsistency.",
+      "source_finding": {
+        "fact_id": "f1",
+        "claim_in_msj": "This action arises from a workplace incident on March 14, 2021, at a commercial construction site located at 2200 West Olympic Boulevard, Los Angeles, California.",
+        "source_document": "police_report",
+        "finding": "inconsistent",
+        "confidence": 0.9,
+        "evidence": "On March 12, 2021, at approximately 10:45 AM, officers responded to a report of an industrial accident at 2200 West Olympic Boulevard, a commercial renovation site."
+      }
+    },
+    {
+      "finding_id": "f2",
+      "type": "fact_check",
+      "description": "The claim that Rivera was not wearing required PPE is contradicted by a site supervisor's statement confirming compliance.",
+      "confidence": 0.9,
+      "severity": "critical",
+      "reasoning": "The supervisor's statement directly contradicts the claim, providing strong evidence of inconsistency.",
+      "source_finding": {
+        "fact_id": "f2",
+        "claim_in_msj": "Rivera was not wearing required personal protective equipment at the time of the incident, including fall-arrest equipment mandated by site safety protocols.",
+        "source_document": "police_report",
+        "finding": "inconsistent",
+        "confidence": 0.9,
+        "evidence": "Site supervisor Mark Ellison confirmed that Rivera was wearing a hard hat and harness consistent with site requirements at the time of the collapse."
+      }
+    },
+    {
+      "finding_id": "f6",
+      "type": "fact_check",
+      "description": "The claim that Apex Staffing Solutions was responsible for scaffolding operations is inconsistent with a witness statement.",
+      "confidence": 0.7,
+      "severity": "critical",
+      "reasoning": "The witness statement indirectly suggests responsibility but lacks explicit evidence directly addressing the claim.",
+      "source_finding": {
+        "fact_id": "f6",
+        "claim_in_msj": "Apex Staffing Solutions \u2014 not Harmon \u2014 was the employer responsible for scaffolding operations and for ensuring its employees followed appropriate safety procedures.",
+        "source_document": "witness_statement",
+        "finding": "inconsistent",
+        "confidence": 0.9,
+        "evidence": "Donner told me, \"We don't have time to re-do the base. It's been fine. Just get up there and get it done.\""
+      }
+    },
+    {
+      "finding_id": "c2",
+      "type": "citation_verification",
+      "description": "The existence and holding of Whitmore v. Delgado Scaffolding Co. could not be verified.",
+      "confidence": 0.3,
+      "severity": "medium",
+      "reasoning": "The lack of information and recognition of the case suggests it may not exist, but this is speculative without further evidence.",
+      "source_finding": {
+        "citation_id": "c2",
+        "case_name": "Whitmore v. Delgado Scaffolding Co.",
+        "citation_string": "334 F. Supp. 2d 1189, 1195 (C.D. Cal. 2004)",
+        "proposition": "Rivera's claims against Harmon are barred by the Privette doctrine.",
+        "status": "could_not_verify",
+        "confidence": 0.3,
+        "reasoning": "I do not have sufficient information to verify the existence of this case or its holding. It is not a well-known case in my training data.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "c3",
+      "type": "citation_verification",
+      "description": "Kellerman v. Pacific Coast Construction, Inc. appears to be a fabricated case with no matching records.",
+      "confidence": 0.1,
+      "severity": "critical",
+      "reasoning": "The combination of parties and citation does not correspond to any known case, strongly suggesting fabrication.",
+      "source_finding": {
+        "citation_id": "c3",
+        "case_name": "Kellerman v. Pacific Coast Construction, Inc.",
+        "citation_string": "887 F.2d 1204, 1209 (9th Cir. 1991)",
+        "proposition": "Harmon's documented compliance with all applicable OSHA regulations during the relevant period creates a rebuttable presumption that it exercised reasonable care with respect to worksite safety.",
+        "status": "likely_fabricated",
+        "confidence": 0.1,
+        "reasoning": "The case name, citation, and proposition do not match any known case in my training data. The combination of parties, reporter, volume, and page does not correspond to a real case.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "f3",
+      "type": "fact_check",
+      "description": "The claim regarding Harmon's IIPP and OSHA inspections could not be verified due to lack of evidence.",
+      "confidence": 0.0,
+      "severity": "low",
+      "reasoning": "Without any evidence provided, the claim remains speculative and unverifiable.",
+      "source_finding": {
+        "fact_id": "f3",
+        "claim_in_msj": "Harmon maintained an active Injury and Illness Prevention Program (\"IIPP\") and had passed all OSHA inspections conducted at the site during the relevant period, the most recent being February 26, 2021.",
+        "source_document": "could_not_verify",
+        "finding": "could_not_verify",
+        "confidence": 0.0,
+        "evidence": ""
+      }
+    },
+    {
+      "finding_id": "f5",
+      "type": "fact_check",
+      "description": "Rivera's experience as a journeyman scaffolder could not be verified due to lack of evidence.",
+      "confidence": 0.0,
+      "severity": "low",
+      "reasoning": "The absence of evidence makes the claim speculative and unverifiable.",
+      "source_finding": {
+        "fact_id": "f5",
+        "claim_in_msj": "Rivera is a journeyman scaffolder with over eight years of experience in commercial construction.",
+        "source_document": "could_not_verify",
+        "finding": "could_not_verify",
+        "confidence": 0.0,
+        "evidence": ""
+      }
+    },
+    {
+      "finding_id": "f7",
+      "type": "fact_check",
+      "description": "The filing date of Rivera's action could not be verified due to lack of evidence.",
+      "confidence": 0.0,
+      "severity": "low",
+      "reasoning": "Without any evidence, the claim remains speculative and unverifiable.",
+      "source_finding": {
+        "fact_id": "f7",
+        "claim_in_msj": "Rivera filed the instant action on March 10, 2023.",
+        "source_document": "could_not_verify",
+        "finding": "could_not_verify",
+        "confidence": 0.0,
+        "evidence": ""
+      }
+    }
+  ],
+  "judicial_memo": "This memorandum summarizes the most significant verified inaccuracies found in the Motion for Summary Judgment under review in the case of Rivera v. Apex Staffing Solutions, filed on June 15, 2023. The most critical inaccuracy involves the date of the workplace incident, which the motion inaccurately states, conflicting with the police report that confirms the incident occurred on March 12, 2021. This discrepancy is significant as it affects the timeline of events critical to the case. Furthermore, the motion erroneously claims that Rivera was not wearing the required personal protective equipment (PPE) at the time of the incident. This claim is directly contradicted by a site supervisor's statement, which confirms Rivera's compliance with PPE requirements, undermining the motion's assertion of negligence. Additionally, the motion inaccurately attributes responsibility for scaffolding operations to Apex Staffing Solutions, a claim that is inconsistent with a witness statement suggesting otherwise, though this evidence is less direct. Lastly, the motion misrepresents the legal standard under Privette by asserting an absolute non-liability, whereas the doctrine actually establishes a rebuttable presumption with exceptions, a mischaracterization that could mislead the court's understanding of the applicable legal framework. These inaccuracies collectively undermine the credibility of the motion and necessitate careful judicial scrutiny.",
+  "pipeline_errors": []
+}

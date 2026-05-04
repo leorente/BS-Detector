@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 class Citation(BaseModel):
     id: str
-    case_name: str
+    case_name: Optional[str] = None
     citation_string: str
     court: Optional[str] = None
     year: Optional[int] = None
@@ -21,7 +21,7 @@ class CitationList(BaseModel):
 
 class CitationVerification(BaseModel):
     citation_id: str
-    case_name: str
+    case_name: Optional[str] = None
     citation_string: str
     proposition: str
     status: Literal["supports", "does_not_support", "likely_fabricated", "could_not_verify"]

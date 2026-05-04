@@ -9,13 +9,51 @@ Your task: build an AI pipeline that catches it.
 ### Docker (recommended)
 
 ```bash
-cp .env.example .env      # Add your OpenAI API key
+cp .env.example .env      # Add your OpenAI API key and review OPENAI_MODEL
 docker compose up --build
 ```
 
 The API runs at `http://localhost:8002`. The UI runs at `http://localhost:5175`.
 
 Both services hot-reload — edit files on your host and changes appear automatically.
+
+By default the pipeline uses `OPENAI_MODEL=gpt-5.5`, which is the recommended default for this project because the orchestrator needs strong reasoning for evaluating tool outputs, deciding whether agent results are sufficient, and preserving uncertainty. You can switch to `gpt-5.4` or `gpt-5.4-mini` in `.env` if you want lower cost.
+
+Run the analysis from the UI by opening `http://localhost:5175` and clicking **Run Analysis**. You can also call the API directly:
+
+```bash
+curl -X POST http://localhost:8002/analyze
+```
+
+To stop the services:
+
+```bash
+docker compose down
+```
+
+### Evals
+
+The eval harness is part of the backend container and can be run with one command:
+
+```bash
+docker compose exec backend python evals/run_evals.py
+```
+
+The current eval suite measures recall, precision, and hallucination rate against `backend/evals/ground_truth.json`.
+It also enforces regression gates from `.env`: `EVAL_MIN_RECALL`, `EVAL_MIN_PRECISION`, and `EVAL_MAX_HALLUCINATION`. The command exits with code `1` if a gate fails.
+
+### Static report
+
+To generate a standalone HTML report without using the frontend:
+
+```bash
+docker compose exec backend python generate_report.py
+```
+
+This writes:
+
+- `backend/reports/report_<timestamp>.json`
+- `backend/reports/report_latest.html`
 
 ### Manual Setup
 
@@ -26,8 +64,10 @@ cd backend
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
+cd ..
 cp .env.example .env      # Add your OpenAI API key
-uvicorn main:app --reload
+cd backend
+uvicorn main:app --host 0.0.0.0 --port 8002 --reload
 ```
 
 The API runs at `http://localhost:8002`.
@@ -74,6 +114,25 @@ Build a multi-agent pipeline that analyzes these documents and produces a struct
 2. Agent code with clear, named agents and explicit prompts
 3. A runnable eval suite with instructions in your README on how to run it
 4. A brief reflection (in the repo or as a separate file) on your design decisions and tradeoffs
+
+## Implementation Status
+
+This repo implements the requested multi-agent pipeline:
+
+- `backend/agents/citation_extractor.py` extracts citations and direct quotes from the MSJ.
+- `backend/agents/citation_verifier.py` verifies existence, support, and quote accuracy.
+- `backend/agents/fact_checker.py` compares MSJ factual claims against the supporting documents.
+- `backend/agents/confidence_scorer.py` rates flagged findings by confidence and deterministic severity.
+- `backend/agents/judicial_memo.py` synthesizes the top findings into a one-paragraph judicial memo.
+- `backend/pipeline/orchestrator.py` coordinates the agents with OpenAI function calling and returns a `VerificationReport`.
+- `frontend/src/App.jsx` displays the report as structured cards instead of raw JSON.
+- `docs/REFLECTION.md` documents decomposition choices, limitations, and next steps.
+
+Current local eval result:
+
+- Recall: 100.0% (6/6 known flaws caught)
+- Precision: 87.5%
+- Hallucination rate: 0.0%
 
 ## Time
 

@@ -1,0 +1,283 @@
+{
+  "analyzed_at": "2026-05-04T14:22:24.174951",
+  "case_name": "Rivera v. Harmon Construction Group",
+  "summary": {
+    "total_citations_analyzed": 5,
+    "citations_flagged": 3,
+    "fact_checks_run": 7,
+    "inconsistencies_found": 4,
+    "avg_confidence": 0.544
+  },
+  "citation_findings": [
+    {
+      "citation_id": "c1",
+      "case_name": "Privette v. Superior Court",
+      "citation_string": "5 Cal.4th 689, 695 (1993)",
+      "proposition": "Under California law, a hirer of an independent contractor is presumptively not liable for injuries sustained by the contractor's employees while performing the contracted work.",
+      "status": "does_not_support",
+      "confidence": 1.0,
+      "reasoning": "Privette v. Superior Court does establish a presumption of non-liability for hirers of independent contractors, but it is a rebuttable presumption with exceptions. The direct quote inaccurately states 'A hirer is never liable,' which misrepresents the holding.",
+      "quote_accurate": false,
+      "quote_issues": "'never liable' does not appear in Privette \u2014 case establishes rebuttable presumption with exceptions"
+    },
+    {
+      "citation_id": "c2",
+      "case_name": "Whitmore v. Delgado Scaffolding Co.",
+      "citation_string": "334 F. Supp. 2d 1189, 1195 (C.D. Cal. 2004)",
+      "proposition": "Rivera's claims against Harmon are barred by the Privette doctrine.",
+      "status": "could_not_verify",
+      "confidence": 0.3,
+      "reasoning": "I do not have sufficient information to verify the existence of this case or its support for the proposition. It may be an obscure district court decision.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c3",
+      "case_name": "Kellerman v. Pacific Coast Construction, Inc.",
+      "citation_string": "887 F.2d 1204, 1209 (9th Cir. 1991)",
+      "proposition": "Harmon's documented compliance with all applicable OSHA regulations during the relevant period creates a rebuttable presumption that it exercised reasonable care with respect to worksite safety.",
+      "status": "likely_fabricated",
+      "confidence": 0.1,
+      "reasoning": "The citation does not match any known case in the 9th Circuit or elsewhere. The combination of parties, reporter, volume, and page does not correspond to any case in my training data.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c4",
+      "case_name": "Seabright Insurance Co. v. US Airways, Inc.",
+      "citation_string": "52 Cal.4th 590, 598 (2011)",
+      "proposition": "Furthermore, the California Supreme Court has recognized that compliance with statutory safety requirements is highly probative of the exercise of due care.",
+      "status": "supports",
+      "confidence": 0.9,
+      "reasoning": "Seabright Insurance Co. v. US Airways, Inc. discusses the relevance of compliance with safety regulations in determining due care, supporting the proposition.",
+      "quote_accurate": null,
+      "quote_issues": null
+    },
+    {
+      "citation_id": "c5",
+      "case_name": null,
+      "citation_string": "California Code of Civil Procedure Section 335.1",
+      "proposition": "Under California Code of Civil Procedure Section 335.1, the statute of limitations for personal injury claims is two years.",
+      "status": "supports",
+      "confidence": 1.0,
+      "reasoning": "California Code of Civil Procedure Section 335.1 indeed sets a two-year statute of limitations for personal injury claims.",
+      "quote_accurate": null,
+      "quote_issues": null
+    }
+  ],
+  "fact_checks": [
+    {
+      "fact_id": "f1",
+      "claim_in_msj": "On or about March 14, 2021, Rivera was working on a scaffolding assembly at the project site when a section of the scaffolding gave way.",
+      "source_document": "police_report",
+      "finding": "inconsistent",
+      "confidence": 0.9,
+      "evidence": "On March 12, 2021, at approximately 10:45 AM, officers responded to a report of an industrial accident at 2200 West Olympic Boulevard, a commercial renovation site."
+    },
+    {
+      "fact_id": "f2",
+      "claim_in_msj": "Rivera was not wearing required personal protective equipment at the time of the incident, including fall-arrest equipment mandated by site safety protocols.",
+      "source_document": "police_report",
+      "finding": "inconsistent",
+      "confidence": 0.9,
+      "evidence": "Site supervisor Mark Ellison confirmed that Rivera was wearing a hard hat and harness consistent with site requirements at the time of the collapse."
+    },
+    {
+      "fact_id": "f3",
+      "claim_in_msj": "Harmon maintained an active Injury and Illness Prevention Program (\"IIPP\") and had passed all OSHA inspections conducted at the site during the relevant period, the most recent being February 26, 2021.",
+      "source_document": "could_not_verify",
+      "finding": "could_not_verify",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "fact_id": "f4",
+      "claim_in_msj": "Rivera sustained injuries to his left leg, lower back, and left wrist.",
+      "source_document": "medical_records_excerpt",
+      "finding": "consistent",
+      "confidence": 0.9,
+      "evidence": "CHIEF COMPLAINT: 36-year-old male presenting with left leg pain, lower back pain, and left wrist pain following a fall from scaffolding at a construction site."
+    },
+    {
+      "fact_id": "f5",
+      "claim_in_msj": "Rivera is a journeyman scaffolder with over eight years of experience in commercial construction.",
+      "source_document": "could_not_verify",
+      "finding": "could_not_verify",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "fact_id": "f6",
+      "claim_in_msj": "Apex Staffing Solutions \u2014 not Harmon \u2014 was the employer responsible for scaffolding operations and for ensuring its employees followed appropriate safety procedures.",
+      "source_document": "police_report",
+      "finding": "inconsistent",
+      "confidence": 0.9,
+      "evidence": "Ray Donner, the Harmon Construction Group project foreman, was present on site at the time of the incident. Donner stated that he had directed Rivera and his crew to begin work on the east-side scaffolding section earlier that morning."
+    },
+    {
+      "fact_id": "f7",
+      "claim_in_msj": "Rivera's claims against Harmon are barred by the Privette doctrine.",
+      "source_document": "witness_statement",
+      "finding": "inconsistent",
+      "confidence": 0.9,
+      "evidence": "Ray Donner \u2014 the project foreman for Harmon Construction \u2014 told us that the east-side scaffolding section needed to be fully operational by end of day."
+    }
+  ],
+  "scored_findings": [
+    {
+      "finding_id": "c1",
+      "type": "citation_verification",
+      "description": "The citation misrepresents Privette v. Superior Court by stating 'never liable,' which contradicts the case's establishment of a rebuttable presumption with exceptions.",
+      "confidence": 0.9,
+      "severity": "high",
+      "reasoning": "The evidence directly contradicts the proposition by highlighting the misrepresentation of the case's holding.",
+      "source_finding": {
+        "citation_id": "c1",
+        "case_name": "Privette v. Superior Court",
+        "citation_string": "5 Cal.4th 689, 695 (1993)",
+        "proposition": "Under California law, a hirer of an independent contractor is presumptively not liable for injuries sustained by the contractor's employees while performing the contracted work.",
+        "status": "does_not_support",
+        "confidence": 1.0,
+        "reasoning": "Privette v. Superior Court does establish a presumption of non-liability for hirers of independent contractors, but it is a rebuttable presumption with exceptions. The direct quote inaccurately states 'A hirer is never liable,' which misrepresents the holding.",
+        "quote_accurate": false,
+        "quote_issues": "'never liable' does not appear in Privette \u2014 case establishes rebuttable presumption with exceptions"
+      }
+    },
+    {
+      "finding_id": "f1",
+      "type": "fact_check",
+      "description": "The date of Rivera's scaffolding accident is inconsistent with the police report, which records the incident on March 12, 2021.",
+      "confidence": 0.9,
+      "severity": "critical",
+      "reasoning": "The police report provides a specific date that directly contradicts the claim, supporting high confidence in the inconsistency.",
+      "source_finding": {
+        "fact_id": "f1",
+        "claim_in_msj": "On or about March 14, 2021, Rivera was working on a scaffolding assembly at the project site when a section of the scaffolding gave way.",
+        "source_document": "police_report",
+        "finding": "inconsistent",
+        "confidence": 0.9,
+        "evidence": "On March 12, 2021, at approximately 10:45 AM, officers responded to a report of an industrial accident at 2200 West Olympic Boulevard, a commercial renovation site."
+      }
+    },
+    {
+      "finding_id": "f2",
+      "type": "fact_check",
+      "description": "The claim that Rivera was not wearing required PPE is contradicted by a site supervisor's statement confirming compliance with safety protocols.",
+      "confidence": 0.9,
+      "severity": "critical",
+      "reasoning": "The supervisor's statement directly contradicts the claim, providing strong evidence for the inconsistency.",
+      "source_finding": {
+        "fact_id": "f2",
+        "claim_in_msj": "Rivera was not wearing required personal protective equipment at the time of the incident, including fall-arrest equipment mandated by site safety protocols.",
+        "source_document": "police_report",
+        "finding": "inconsistent",
+        "confidence": 0.9,
+        "evidence": "Site supervisor Mark Ellison confirmed that Rivera was wearing a hard hat and harness consistent with site requirements at the time of the collapse."
+      }
+    },
+    {
+      "finding_id": "f6",
+      "type": "fact_check",
+      "description": "The claim that Apex Staffing Solutions was responsible for scaffolding operations is inconsistent with evidence of Harmon's foreman directing the work.",
+      "confidence": 0.9,
+      "severity": "critical",
+      "reasoning": "The foreman's statement directly contradicts the claim, providing strong evidence for the inconsistency.",
+      "source_finding": {
+        "fact_id": "f6",
+        "claim_in_msj": "Apex Staffing Solutions \u2014 not Harmon \u2014 was the employer responsible for scaffolding operations and for ensuring its employees followed appropriate safety procedures.",
+        "source_document": "police_report",
+        "finding": "inconsistent",
+        "confidence": 0.9,
+        "evidence": "Ray Donner, the Harmon Construction Group project foreman, was present on site at the time of the incident. Donner stated that he had directed Rivera and his crew to begin work on the east-side scaffolding section earlier that morning."
+      }
+    },
+    {
+      "finding_id": "f7",
+      "type": "fact_check",
+      "description": "The claim that Rivera's claims are barred by the Privette doctrine is inconsistent with evidence of Harmon's active involvement in scaffolding operations.",
+      "confidence": 0.9,
+      "severity": "critical",
+      "reasoning": "The witness statement indicates Harmon's involvement, contradicting the claim and supporting high confidence in the inconsistency.",
+      "source_finding": {
+        "fact_id": "f7",
+        "claim_in_msj": "Rivera's claims against Harmon are barred by the Privette doctrine.",
+        "source_document": "witness_statement",
+        "finding": "inconsistent",
+        "confidence": 0.9,
+        "evidence": "Ray Donner \u2014 the project foreman for Harmon Construction \u2014 told us that the east-side scaffolding section needed to be fully operational by end of day."
+      }
+    },
+    {
+      "finding_id": "c2",
+      "type": "citation_verification",
+      "description": "The existence and relevance of Whitmore v. Delgado Scaffolding Co. to the Privette doctrine could not be verified.",
+      "confidence": 0.3,
+      "severity": "medium",
+      "reasoning": "The inability to verify the case suggests it may be obscure or non-existent, supporting a low confidence level.",
+      "source_finding": {
+        "citation_id": "c2",
+        "case_name": "Whitmore v. Delgado Scaffolding Co.",
+        "citation_string": "334 F. Supp. 2d 1189, 1195 (C.D. Cal. 2004)",
+        "proposition": "Rivera's claims against Harmon are barred by the Privette doctrine.",
+        "status": "could_not_verify",
+        "confidence": 0.3,
+        "reasoning": "I do not have sufficient information to verify the existence of this case or its support for the proposition. It may be an obscure district court decision.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "c3",
+      "type": "citation_verification",
+      "description": "The citation for Kellerman v. Pacific Coast Construction, Inc. appears fabricated, as no matching case exists in known legal databases.",
+      "confidence": 0.1,
+      "severity": "critical",
+      "reasoning": "The lack of any known case matching the citation details strongly suggests fabrication, justifying a very low confidence level.",
+      "source_finding": {
+        "citation_id": "c3",
+        "case_name": "Kellerman v. Pacific Coast Construction, Inc.",
+        "citation_string": "887 F.2d 1204, 1209 (9th Cir. 1991)",
+        "proposition": "Harmon's documented compliance with all applicable OSHA regulations during the relevant period creates a rebuttable presumption that it exercised reasonable care with respect to worksite safety.",
+        "status": "likely_fabricated",
+        "confidence": 0.1,
+        "reasoning": "The citation does not match any known case in the 9th Circuit or elsewhere. The combination of parties, reporter, volume, and page does not correspond to any case in my training data.",
+        "quote_accurate": null,
+        "quote_issues": null
+      }
+    },
+    {
+      "finding_id": "f3",
+      "type": "fact_check",
+      "description": "The claim regarding Harmon's IIPP and OSHA inspections could not be verified due to lack of evidence.",
+      "confidence": 0.0,
+      "severity": "low",
+      "reasoning": "Without any evidence to support or refute the claim, the confidence remains speculative.",
+      "source_finding": {
+        "fact_id": "f3",
+        "claim_in_msj": "Harmon maintained an active Injury and Illness Prevention Program (\"IIPP\") and had passed all OSHA inspections conducted at the site during the relevant period, the most recent being February 26, 2021.",
+        "source_document": "could_not_verify",
+        "finding": "could_not_verify",
+        "confidence": 0.0,
+        "evidence": ""
+      }
+    },
+    {
+      "finding_id": "f5",
+      "type": "fact_check",
+      "description": "The claim about Rivera's experience as a journeyman scaffolder could not be verified due to lack of evidence.",
+      "confidence": 0.0,
+      "severity": "low",
+      "reasoning": "The absence of evidence to confirm or deny the claim results in a speculative confidence level.",
+      "source_finding": {
+        "fact_id": "f5",
+        "claim_in_msj": "Rivera is a journeyman scaffolder with over eight years of experience in commercial construction.",
+        "source_document": "could_not_verify",
+        "finding": "could_not_verify",
+        "confidence": 0.0,
+        "evidence": ""
+      }
+    }
+  ],
+  "judicial_memo": "This memorandum summarizes the most significant verified inaccuracies found in the Motion for Summary Judgment under review in the case of Rivera v. Apex Staffing Solutions, et al. The most critical inaccuracy is the misrepresentation of the date of Rivera's scaffolding accident, which is stated incorrectly in the motion, contradicting the police report that records the incident on March 12, 2021. Additionally, the motion inaccurately claims that Rivera was not wearing the required personal protective equipment (PPE), a statement directly refuted by a site supervisor's confirmation of Rivera's compliance with safety protocols. Another critical error is the assertion that Apex Staffing Solutions was responsible for scaffolding operations, which is inconsistent with evidence showing that Harmon's foreman was directing the work. Furthermore, the motion erroneously contends that Rivera's claims are barred by the Privette doctrine, despite evidence of Harmon's active involvement in scaffolding operations, which undermines the applicability of the doctrine's protections. Lastly, the motion misrepresents the holding of Privette v. Superior Court by stating \"never liable,\" which contradicts the case's establishment of a rebuttable presumption with exceptions. These inaccuracies collectively undermine the credibility of the motion and necessitate careful judicial scrutiny.",
+  "pipeline_errors": []
+}
