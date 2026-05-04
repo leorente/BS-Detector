@@ -1,7 +1,7 @@
 # Task 15 — CourtListener Citation Verification Tool
 
-**Status:** PENDING  
-**Priority:** High  
+**Status:** DEFERRED — future improvement  
+**Priority:** Low  
 **Affects:** `backend/agents/citation_verifier.py`, `backend/models/schemas.py`, `backend/tools/courtlistener.py`  
 **Depends on:** Task 14 recommended
 

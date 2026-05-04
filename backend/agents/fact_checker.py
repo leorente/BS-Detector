@@ -7,6 +7,18 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from llm import call_llm_json, get_model
 from models.schemas import FactCheck, FactCheckList
 
+_FALLBACK_FACT_REASONING: dict[str, str] = {
+    "consistent": "The supporting documents corroborate this claim.",
+    "inconsistent": "A supporting document directly contradicts this claim.",
+    "requires_legal_analysis": "Supporting documents contain evidence that undermines this claim, but the legal conclusion depends on further analysis.",
+    "could_not_verify": "The claim could not be confirmed or contradicted from the available supporting documents.",
+}
+
+
+def _fallback_fact_reasoning(finding: str) -> str:
+    return _FALLBACK_FACT_REASONING.get(finding, "Reasoning not provided by fact-checking agent.")
+
+
 SYSTEM_PROMPT = """You are a forensic legal analyst. Your task is to cross-reference factual claims made in a Motion for Summary Judgment (MSJ) against three supporting documents: a police report, medical records, and a witness statement.
 
 For each factual claim you identify in the MSJ, compare it against what the supporting documents actually say.
@@ -106,6 +118,8 @@ class FactChecker:
         items = []
         for item in data.get("items", []):
             try:
+                if not item.get("reasoning"):
+                    item["reasoning"] = _fallback_fact_reasoning(item.get("finding", "could_not_verify"))
                 items.append(FactCheck(**item))
             except Exception:
                 continue

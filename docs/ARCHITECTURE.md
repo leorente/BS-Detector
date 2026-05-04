@@ -68,7 +68,7 @@ All inter-agent communication uses Pydantic v2 models. Never raw strings or dict
 ```python
 class Citation(BaseModel):
     id: str
-    case_name: str
+    case_name: Optional[str] = None  # null for statutory citations (e.g. CCP 335.1)
     citation_string: str       # e.g. "5 Cal.4th 689 (1993)"
     court: Optional[str]       # e.g. "Cal. Supreme Court"
     year: Optional[int]
@@ -82,8 +82,10 @@ class Citation(BaseModel):
 ```python
 class CitationVerification(BaseModel):
     citation_id: str
-    case_name: str
+    case_name: Optional[str] = None
     citation_string: str
+    proposition: str
+    direct_quote: Optional[str] = None  # quote carried forward for report display
     status: Literal["supports", "does_not_support", "likely_fabricated", "could_not_verify"]
     confidence: float          # 0.0–1.0
     reasoning: str
@@ -98,9 +100,12 @@ class FactCheck(BaseModel):
     fact_id: str
     claim_in_msj: str          # exact or paraphrased claim from MSJ
     source_document: str       # which document contradicts/confirms
-    finding: Literal["consistent", "inconsistent", "could_not_verify"]
+    finding: Literal["consistent", "inconsistent", "requires_legal_analysis", "could_not_verify"]
+    # requires_legal_analysis: evidence weakens the claim but legal conclusion
+    # requires additional analysis (e.g., operational control disputes)
     confidence: float
     evidence: str              # the specific contradicting/confirming text
+    reasoning: Optional[str]   # explanation of the finding
 ```
 
 ### ScoredFinding (unified across both types)
@@ -164,16 +169,18 @@ These are the specific issues we know exist in the MSJ (used for eval ground tru
 
 | Decision | Choice | Rationale |
 |---|---|---|
-| LLM | GPT-4o (temp=0) | Deterministic, strong legal reasoning, structured output |
+| LLM | Model routing via env vars | Orchestrator uses a strong reasoning model (gpt-5.5 default); subagents default to gpt-4o for speed and cost. Each role is independently configurable. |
+| Structured output | `call_llm_json()` with JSON schema | Forces well-typed LLM responses; falls back to `parse_json()` with fence/comma cleanup for models that don't support structured outputs. |
 | Data contracts | Pydantic v2 | Validation, serialization, clear schema for prompt injection |
 | Framework | FastAPI | Async, already in repo, minimal overhead |
-| Test framework | pytest + unittest.mock | Standard, flexible, LLM mocking via patch |
 | Eval approach | Ground truth JSON + LLM judge | Human-readable, extensible, honest about uncertainty |
+| Observability | Structured logging to `logs/pipeline.log` | Every tool call, response, and state snapshot is logged; `tail -f` shows the pipeline step-by-step during a run. |
 
 ---
 
 ## Tradeoffs
 
-- **Parallelism**: CitationVerifier and FactChecker could run concurrently (both only need MSJ + docs); current implementation runs sequentially for simplicity — easy to make async if needed
-- **Citation verification depth**: We cannot query real legal databases (Westlaw, Lexis), so citation verification relies on GPT-4's training data knowledge of case law — may have false positives/negatives for obscure cases
-- **Ground truth completeness**: Ground truth covers known flaws only; the pipeline may find additional valid issues (novel findings) that improve real-world value but aren't counted in recall
+- **Parallelism**: CitationVerifier and FactChecker could run concurrently (both only need MSJ + docs); current implementation runs sequentially through the orchestrator for simplicity — `asyncio.gather` would cut wall-clock time roughly in half.
+- **Citation verification depth**: Citation verification relies on the model's training-data knowledge of case law. That is sufficient to detect likely-fabricated reporters and "never liable" misquotes, but it is not equivalent to querying Westlaw, Lexis, or CourtListener against primary sources.
+- **Hallucination metric scope**: The hallucination judge only covers `fact_checks` — those findings cite evidence from the provided documents, so they are verifiable. Citation verifications rely on external legal knowledge and cannot be grounded in the case documents.
+- **Ground truth completeness**: Ground truth covers six known flaws. The pipeline may surface additional valid issues that are not counted in recall, which could understate real-world utility.

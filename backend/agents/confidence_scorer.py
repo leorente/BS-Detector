@@ -68,6 +68,7 @@ SCORED_RESPONSE_SCHEMA = {
 _SEVERITY_RULES: dict[tuple[str, str], str] = {
     ("citation_verification", "likely_fabricated"): "critical",
     ("citation_verification", "does_not_support"): "high",
+    ("citation_verification", "partially_supports_but_overstated"): "high",
     ("citation_verification", "could_not_verify"): "medium",
     ("fact_check", "inconsistent"): "critical",
     ("fact_check", "requires_legal_analysis"): "high",

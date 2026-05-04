@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react'
 
 const STATUS_COLORS = {
   likely_fabricated: '#dc2626',
-  does_not_support: '#ea580c',
   inconsistent: '#dc2626',
+  does_not_support: '#ea580c',
+  partially_supports_but_overstated: '#d97706',
   requires_legal_analysis: '#9333ea',
   could_not_verify: '#6b7280',
   supports: '#16a34a',
@@ -236,12 +237,15 @@ function ConfidenceBar({ value }) {
 }
 
 function SummaryBar({ report }) {
-  const criticalCount = report.scored_findings?.filter((item) => item.severity === 'critical').length || 0
+  const s = report.summary ?? {}
   const stats = [
-    ['Citations flagged', report.summary?.citations_flagged ?? 0],
-    ['Fact inconsistencies', report.summary?.inconsistencies_found ?? 0],
-    ['Critical findings', criticalCount],
-    ['Avg confidence', Number(report.summary?.avg_confidence || 0).toFixed(3)],
+    ['Likely Fabricated', s.likely_fabricated ?? 0],
+    ['Citation Issues', s.verified_citation_issues ?? 0],
+    ['Fact Inconsistencies', s.fact_inconsistencies ?? 0],
+    ['Legal Analysis Required', s.legal_analysis_required ?? 0],
+    ['Critical Findings', s.critical_findings ?? 0],
+    ['Unverified Citations', s.unverified_citations ?? 0],
+    ['Avg Confidence', Number(s.avg_confidence || 0).toFixed(2)],
   ]
 
   return (

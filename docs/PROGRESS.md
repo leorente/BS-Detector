@@ -61,13 +61,13 @@ Backend, eval harness, static report, frontend UI, reflection, structured output
 | Task | Status | Notes |
 |---|---|---|
 | 8.1 Structured Outputs | Done | `docs/tasks/task_14_structured_outputs.md`; agents migrated to `call_llm_json()` with fallback. |
-| 8.2 CourtListener Citation Tool | Pending | `docs/tasks/task_15_courtlistener_citation_tool.md`; verify citations and direct quotes against an external legal source. |
+| 8.2 CourtListener Citation Tool | Deferred | `tools/courtlistener.py` exists as a standalone module but is not wired into the pipeline. Future improvement: integrate into `CitationVerifier` to ground existence and quote checks against primary sources. |
 | 8.3 Model Routing | Done | `docs/tasks/task_16_model_routing.md`; strong orchestrator model with cheaper/faster subagent defaults. |
 | 8.4 Eval Regression Gates | Done | `docs/tasks/task_17_eval_regression_gates.md`; eval fails when recall, precision, or hallucination gates regress. |
-| 8.5 Report Summary Buckets | Pending | `docs/tasks/task_18_report_summary_buckets.md`; separate verified issues from unverified citations in top-level stats. |
-| 8.6 Privette Overstatement Status | Pending | `docs/tasks/task_19_privette_overstatement_status.md`; represent Privette as partially supported but overstated. |
-| 8.7 Reasoning Completeness | Pending | `docs/tasks/task_20_reasoning_completeness.md`; require non-empty reasoning for every citation finding. |
-| 8.8 Judicial Memo Filtering | Pending | `docs/tasks/task_21_judicial_memo_filtering.md`; keep low-value findings out of the memo. |
+| 8.5 Report Summary Buckets | Done | `ReportSummary` now exposes `likely_fabricated`, `verified_citation_issues`, `unverified_citations`, `fact_inconsistencies`, `legal_analysis_required`, `critical_findings`. |
+| 8.6 Privette Overstatement Status | Done | Added `partially_supports_but_overstated` status; Privette is now correctly classified as overstated rather than fully unsupported. |
+| 8.7 Reasoning Completeness | Done | Deterministic fallback reasoning added to `CitationVerifier` and `FactChecker`; no flagged finding renders empty. |
+| 8.8 Judicial Memo Filtering | Done | `_memo_worthy()` in `judicial_memo.py` excludes low-confidence `could_not_verify` findings from the memo. |
 
 ## Fixed Bugs
 
@@ -84,10 +84,10 @@ Backend, eval harness, static report, frontend UI, reflection, structured output
 | Metric | Value |
 |---|---|
 | Recall | 100.0% (6/6 flaws) |
-| Precision | 92.3% |
+| Precision | 85.7% |
 | Hallucination Rate | 0.0% |
 
-Latest validation was run after report calibration: Privette quote/proposition separated, operational control classified as `requires_legal_analysis`, fact-check reasoning included, and eval gates passing.
+Latest validation was run after all Phase 8 tasks completed: `partially_supports_but_overstated` added for Privette, summary buckets added, reasoning completeness enforced, and memo filtering in place. CourtListener tool (`tools/courtlistener.py`) exists as a standalone module but is deferred — not wired into the pipeline.
 
 ## Captured Ground-Truth Flaws
 

@@ -13,6 +13,7 @@ STATUS_COLORS = {
     "likely_fabricated": "#dc2626",
     "inconsistent": "#dc2626",
     "does_not_support": "#ea580c",
+    "partially_supports_but_overstated": "#d97706",
     "requires_legal_analysis": "#9333ea",
     "could_not_verify": "#6b7280",
     "supports": "#16a34a",
@@ -36,12 +37,15 @@ def _pct(value: float) -> str:
 
 
 def _render_summary(report) -> str:
+    s = report.summary
     stats = [
-        ("Citations analyzed", report.summary.total_citations_analyzed),
-        ("Citations flagged", report.summary.citations_flagged),
-        ("Fact checks", report.summary.fact_checks_run),
-        ("Inconsistencies", report.summary.inconsistencies_found),
-        ("Avg confidence", f"{report.summary.avg_confidence:.3f}"),
+        ("Likely Fabricated", s.likely_fabricated),
+        ("Citation Issues", s.verified_citation_issues),
+        ("Fact Inconsistencies", s.fact_inconsistencies),
+        ("Legal Analysis Required", s.legal_analysis_required),
+        ("Critical Findings", s.critical_findings),
+        ("Unverified Citations", s.unverified_citations),
+        ("Avg Confidence", f"{s.avg_confidence:.2f}"),
     ]
     cards = "\n".join(
         f'<section class="stat"><span>{_esc(label)}</span><strong>{_esc(value)}</strong></section>'

@@ -25,7 +25,7 @@ class CitationVerification(BaseModel):
     citation_string: str
     proposition: str
     direct_quote: Optional[str] = None
-    status: Literal["supports", "does_not_support", "likely_fabricated", "could_not_verify"]
+    status: Literal["supports", "does_not_support", "partially_supports_but_overstated", "likely_fabricated", "could_not_verify"]
     confidence: float = Field(ge=0.0, le=1.0)
     reasoning: str
     quote_accurate: Optional[bool] = None
@@ -66,10 +66,17 @@ class ScoredReport(BaseModel):
 
 class ReportSummary(BaseModel):
     total_citations_analyzed: int
-    citations_flagged: int
+    citations_flagged: int          # all non-"supports" citation findings
     fact_checks_run: int
-    inconsistencies_found: int
+    inconsistencies_found: int      # "inconsistent" fact findings only
     avg_confidence: float
+    # Clearer breakdown buckets
+    verified_citation_issues: int   # does_not_support + partially_supports_but_overstated
+    unverified_citations: int       # could_not_verify citation findings
+    likely_fabricated: int          # likely_fabricated citation findings
+    fact_inconsistencies: int       # "inconsistent" fact findings
+    legal_analysis_required: int    # "requires_legal_analysis" fact findings
+    critical_findings: int          # scored findings with severity == "critical"
 
 
 class VerificationReport(BaseModel):

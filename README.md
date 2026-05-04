@@ -25,6 +25,14 @@ Run the analysis from the UI by opening `http://localhost:5175` and clicking **R
 curl -X POST http://localhost:8002/analyze
 ```
 
+To monitor the pipeline step-by-step while an analysis runs:
+
+```bash
+docker compose logs -f backend
+# or for the detailed pipeline log:
+docker compose exec backend tail -f logs/pipeline.log
+```
+
 To stop the services:
 
 ```bash

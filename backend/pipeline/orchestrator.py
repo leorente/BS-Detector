@@ -349,6 +349,23 @@ class Pipeline:
         inconsistencies = sum(1 for f in self._fact_checks.items if f.finding == "inconsistent")
         confidences = [f.confidence for f in self._scored.items]
 
+        verified_citation_issues = sum(
+            1 for v in self._verifications.items
+            if v.status in {"does_not_support", "partially_supports_but_overstated"}
+        )
+        unverified_citations = sum(
+            1 for v in self._verifications.items if v.status == "could_not_verify"
+        )
+        likely_fabricated = sum(
+            1 for v in self._verifications.items if v.status == "likely_fabricated"
+        )
+        legal_analysis_required = sum(
+            1 for f in self._fact_checks.items if f.finding == "requires_legal_analysis"
+        )
+        critical_findings = sum(
+            1 for s in self._scored.items if s.severity == "critical"
+        )
+
         return VerificationReport(
             summary=ReportSummary(
                 total_citations_analyzed=len(self._verifications.items),
@@ -356,6 +373,12 @@ class Pipeline:
                 fact_checks_run=len(self._fact_checks.items),
                 inconsistencies_found=inconsistencies,
                 avg_confidence=round(mean(confidences), 3) if confidences else 0.0,
+                verified_citation_issues=verified_citation_issues,
+                unverified_citations=unverified_citations,
+                likely_fabricated=likely_fabricated,
+                fact_inconsistencies=inconsistencies,
+                legal_analysis_required=legal_analysis_required,
+                critical_findings=critical_findings,
             ),
             citation_findings=self._verifications.items,
             fact_checks=self._fact_checks.items,

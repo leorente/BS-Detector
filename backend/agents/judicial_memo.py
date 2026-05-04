@@ -35,15 +35,43 @@ _NO_FINDINGS_MEMO = (
 
 _TOP_N = 6
 
+_MEMO_EXCLUDE_STATUSES = {"could_not_verify"}
+_MEMO_MIN_CONFIDENCE = 0.5
+
+
+def _memo_worthy(findings: list) -> list:
+    """Return findings worth including in a judge-facing memo.
+
+    Excludes low-confidence could_not_verify items — they add noise without
+    verified substance. Operational-control issues (requires_legal_analysis)
+    are included when confidence is sufficient, since they have evidentiary
+    weight even without a final legal conclusion.
+    """
+    worthy = []
+    for f in findings:
+        if f.confidence < _MEMO_MIN_CONFIDENCE:
+            continue
+        source = f.source_finding
+        # Exclude citation findings that are only uncertain (not a verified problem)
+        if f.type == "citation_verification":
+            if getattr(source, "status", None) == "could_not_verify":
+                continue
+        # Exclude fact checks that are only uncertain
+        if f.type == "fact_check":
+            if getattr(source, "finding", None) == "could_not_verify":
+                continue
+        worthy.append(f)
+    return worthy
+
 
 class JudicialMemo:
     def run(self, scored: ScoredReport) -> str:
-        high_confidence = [f for f in scored.items if f.confidence >= 0.5]
+        memo_findings = _memo_worthy(scored.items)
 
-        if not high_confidence:
+        if not memo_findings:
             return _NO_FINDINGS_MEMO
 
-        top = high_confidence[:_TOP_N]
+        top = memo_findings[:_TOP_N]
 
         payload = json.dumps(
             [
